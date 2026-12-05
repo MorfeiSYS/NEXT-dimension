@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { BridgeComponent } from "../bridge.component";
 import { FE_SlackChannel, FE_SlackLink, FE_SlackTeam } from "../../../shared/models/slack";
 import { SlackApiService } from "../../../shared/services/integrations/slack-api.service";
@@ -12,7 +12,9 @@ interface SlackConfig {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "slack.bridge.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["slack.bridge.component.scss"],
 })
 export class SlackBridgeConfigComponent extends BridgeComponent<SlackConfig> implements OnInit {
@@ -110,7 +112,7 @@ export class SlackBridgeConfigComponent extends BridgeComponent<SlackConfig> imp
 
         try {
             await this.scalar.inviteUser(this.roomId, this.bridge.config.botUserId);
-        } catch (e) {
+        } catch (e: any) {
             if (!e.response || !e.response.error || !e.response.error._error ||
                 e.response.error._error.message.indexOf("already in the room") === -1) {
                 this.isBusy = false;

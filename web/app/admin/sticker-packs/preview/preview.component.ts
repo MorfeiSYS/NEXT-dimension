@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { FE_StickerPack } from "../../../shared/models/integration";
 import { MediaService } from "../../../shared/services/media.service";
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
@@ -8,7 +8,9 @@ export class StickerPackPreviewMoadlInstance {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "./preview.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./preview.component.scss"],
 })
 export class AdminStickerPackPreviewComponent {

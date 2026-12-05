@@ -1,6 +1,6 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
-import { ToasterService } from "angular2-toaster";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { AdminTelegramApiService } from "../../../../shared/services/admin/admin-telegram-api.service";
 import { TranslateService } from "@ngx-translate/core";
 
@@ -14,7 +14,9 @@ export interface ManageSelfhostedTelegramBridgeDialogContext {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "./manage-selfhosted.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./manage-selfhosted.component.scss"],
 })
 export class AdminTelegramBridgeManageSelfhostedComponent {

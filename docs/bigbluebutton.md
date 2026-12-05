@@ -38,7 +38,7 @@ Fill out the `bigbluebutton` section of Dimension's config file. Both the `apiBa
 set to the values corresponding to your own BigBlueButton server.
 
 Element can be configured to ask Dimension to start a meeting without any client-side changes. Simply add the following
-information to the [Client well-known](https://matrix.org/docs/spec/client_server/r0.6.1#get-well-known-matrix-client)
+information to the [Client `.well-known`](https://spec.matrix.org/latest/client-server-api/#get-well-known-matrix-client)
 file of your homeserver:
 
 ```json

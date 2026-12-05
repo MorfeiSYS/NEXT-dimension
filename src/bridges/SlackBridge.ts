@@ -2,7 +2,7 @@ import IrcBridgeRecord from "../db/models/IrcBridgeRecord";
 import Upstream from "../db/models/Upstream";
 import UserScalarToken from "../db/models/UserScalarToken";
 import { LogService } from "matrix-bot-sdk";
-import * as request from "request";
+import { httpRequest } from "../utils/HttpClient";
 import { ModularSlackResponse } from "../models/ModularResponses";
 import SlackBridgeRecord from "../db/models/SlackBridgeRecord";
 import {
@@ -250,36 +250,7 @@ export class SlackBridge {
         const url = apiUrl + (endpoint.startsWith("/") ? endpoint : "/" + endpoint);
         LogService.info("SlackBridge", "Doing upstream Slack Bridge request: " + url);
 
-        return new Promise<T>((resolve, reject) => {
-            request({
-                method: method,
-                url: url,
-                qs: qs,
-                json: body,
-            }, (err, res, _body) => {
-                try {
-                    if (err) {
-                        LogService.error("SlackBridge", "Error calling " + url);
-                        LogService.error("SlackBridge", err);
-                        reject(err);
-                    } else if (!res) {
-                        LogService.error("SlackBridge", "There is no response for " + url);
-                        reject(new Error("No response provided - is the service online?"));
-                    } else if (res.statusCode !== 200) {
-                        if (typeof (res.body) === "string") res.body = JSON.parse(res.body);
-                        LogService.error("SlackBridge", "Got status code " + res.statusCode + " when calling " + url);
-                        LogService.error("SlackBridge", res.body);
-                        reject({body: res.body, status: res.statusCode});
-                    } else {
-                        if (typeof (res.body) === "string") res.body = JSON.parse(res.body);
-                        resolve(res.body);
-                    }
-                } catch (e) {
-                    LogService.error("SlackBridge", e);
-                    reject(e);
-                }
-            });
-        });
+        return this.doJsonBridgeRequest<T>("SlackBridge", method, url, qs, body);
     }
 
     private async doProvisionRequest<T>(bridge: IrcBridgeRecord, method: string, endpoint: string, qs?: any, body?: any): Promise<T> {
@@ -287,36 +258,16 @@ export class SlackBridge {
         const apiUrl = provisionUrl.endsWith("/") ? provisionUrl.substring(0, provisionUrl.length - 1) : provisionUrl;
         const url = apiUrl + (endpoint.startsWith("/") ? endpoint : "/" + endpoint);
         LogService.info("SlackBridge", "Doing provision Slack Bridge request: " + url);
+        return this.doJsonBridgeRequest<T>("SlackBridge", method, url, qs, body);
+    }
 
-        return new Promise<T>((resolve, reject) => {
-            request({
-                method: method,
-                url: url,
-                qs: qs,
-                json: body,
-            }, (err, res, _body) => {
-                try {
-                    if (err) {
-                        LogService.error("SlackBridge", "Error calling" + url);
-                        LogService.error("SlackBridge", err);
-                        reject(err);
-                    } else if (!res) {
-                        LogService.error("SlackBridge", "There is no response for " + url);
-                        reject(new Error("No response provided - is the service online?"));
-                    } else if (res.statusCode !== 200) {
-                        if (typeof (res.body) === "string") res.body = JSON.parse(res.body);
-                        LogService.error("SlackBridge", "Got status code " + res.statusCode + " when calling " + url);
-                        LogService.error("SlackBridge", res.body);
-                        reject({body: res.body, status: res.statusCode});
-                    } else {
-                        if (typeof (res.body) === "string") res.body = JSON.parse(res.body);
-                        resolve(res.body);
-                    }
-                } catch (e) {
-                    LogService.error("SlackBridge", e);
-                    reject(e);
-                }
-            });
-        });
+    private async doJsonBridgeRequest<T>(logTag: string, method: string, url: string, qs?: any, body?: any): Promise<T> {
+        const res = await httpRequest<T>({method, url, qs, json: body});
+        if (res.statusCode !== 200) {
+            LogService.error(logTag, "Got status code " + res.statusCode + " when calling " + url);
+            LogService.error(logTag, res.body);
+            throw {body: res.body, status: res.statusCode};
+        }
+        return res.body;
     }
 }

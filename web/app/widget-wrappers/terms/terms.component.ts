@@ -1,13 +1,15 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { WidgetApiService } from "../../shared/services/integrations/widget-api.service";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
-import { ToasterService } from "angular2-toaster";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     selector: "my-terms-widget-wrapper",
     templateUrl: "terms.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["terms.component.scss"],
 })
 export class TermsWidgetWrapperComponent implements OnInit {

@@ -2,6 +2,7 @@ import { Directive, HostListener } from "@angular/core";
 import * as screenfull from "screenfull";
 
 @Directive({
+    standalone: false,
     selector: "[myToggleFullscreen]",
 })
 export class ToggleFullscreenDirective {

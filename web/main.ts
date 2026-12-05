@@ -1,22 +1,20 @@
 import { environment } from './environments/environment';
-import { enableProdMode } from "@angular/core";
+import { enableProdMode, provideZoneChangeDetection } from "@angular/core";
 import { platformBrowserDynamic } from "@angular/platform-browser-dynamic";
 import { AppModule } from "./app/app.module";
-import fontawesome from '@fortawesome/fontawesome';
-import solid from '@fortawesome/fontawesome-free-solid';
-import regular from '@fortawesome/fontawesome-free-regular';
-import brands from '@fortawesome/fontawesome-free-brands';
+import { library } from '@fortawesome/fontawesome-svg-core';
+import { fas } from '@fortawesome/free-solid-svg-icons';
+import { far } from '@fortawesome/free-regular-svg-icons';
+import { fab } from '@fortawesome/free-brands-svg-icons';
 
-fontawesome.library.add(regular, solid, brands);
+library.add(fas, far, fab);
 
-// depending on the env mode, enable prod mode or add debugging modules
-//noinspection TypeScriptUnresolvedVariable
 if (environment.production) {
     enableProdMode();
 }
 
 export function main() {
-    return platformBrowserDynamic().bootstrapModule(AppModule);
+    return platformBrowserDynamic().bootstrapModule(AppModule, { applicationProviders: [provideZoneChangeDetection()], });
 }
 
 if (document.readyState === "complete") {
@@ -31,10 +29,9 @@ if (document.readyState === "complete") {
     for (i = 0; i < this.length; i++) {
         chr = this.charCodeAt(i);
         hash = ((hash << 5) - hash) + chr;
-        hash |= 0; // Convert to 32bit integer
+        hash |= 0;
     }
     return hash;
 };
 
-// HACK: Work around .opener not being available
 if (!window.opener && window.parent) window.opener = window.parent;

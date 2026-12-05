@@ -1,17 +1,19 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
-import * as $ from "jquery";
+import $ from "jquery";
 import { FE_JitsiWidget } from "../../shared/models/integration";
 import { WidgetApiService } from "../../shared/services/integrations/widget-api.service";
-import { Subscription } from "rxjs/Subscription";
+import { Subscription } from "rxjs";
 import { ScalarWidgetApi } from "../../shared/services/scalar/scalar-widget.api";
 import { CapableWidget } from "../capable-widget";
 
 declare let JitsiMeetExternalAPI: any;
 
 @Component({
+    standalone: false,
     selector: "my-jitsi-widget-wrapper",
     templateUrl: "jitsi.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["jitsi.component.scss"],
 })
 export class JitsiWidgetWrapperComponent

@@ -1,11 +1,13 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChange, SimpleChanges, } from "@angular/core";
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChange, SimpleChanges, ChangeDetectionStrategy } from "@angular/core";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 import { FE_Integration } from "../shared/models/integration";
 import { MediaService } from "../shared/services/media.service";
 
 @Component({
+    standalone: false,
     selector: "my-integration-bag",
     templateUrl: "./integration-bag.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./integration-bag.component.scss"],
 })
 export class IntegrationBagComponent implements OnChanges {

@@ -1,6 +1,10 @@
-<div *ngIf="bridgeComponent.isLoading">
+@if (bridgeComponent.isLoading) {
+  <div>
     <my-spinner></my-spinner>
-</div>
-<div *ngIf="!bridgeComponent.isLoading">
+  </div>
+}
+@if (!bridgeComponent.isLoading) {
+  <div>
     <ng-container *ngTemplateOutlet="bridgeParamsTemplate"></ng-container>
-</div>
+  </div>
+}

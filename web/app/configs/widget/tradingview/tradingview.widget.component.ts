@@ -1,10 +1,12 @@
 import { DISABLE_AUTOMATIC_WRAPPING, WidgetComponent } from "../widget.component";
 import { EditableWidget, WIDGET_TRADINGVIEW } from "../../../shared/models/widget";
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     templateUrl: "tradingview.widget.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["tradingview.widget.component.scss"],
 })
 export class TradingViewWidgetConfigComponent extends WidgetComponent {

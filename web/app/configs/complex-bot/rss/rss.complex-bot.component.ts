@@ -1,5 +1,5 @@
 import { ComplexBotComponent } from "../complex-bot.component";
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { SessionStorage } from "../../../shared/SessionStorage";
 import { TranslateService } from "@ngx-translate/core";
 
@@ -18,7 +18,9 @@ interface LocalFeed {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "rss.complex-bot.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["rss.complex-bot.component.scss"],
 })
 export class RssComplexBotConfigComponent extends ComplexBotComponent<RssConfig> {

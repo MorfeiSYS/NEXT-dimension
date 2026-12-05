@@ -1,5 +1,5 @@
-import { Component, OnInit } from "@angular/core";
-import { ToasterService } from "angular2-toaster";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { AdminTermsApiService } from "../../../shared/services/admin/admin-terms-api.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import * as ClassicEditor from '@ckeditor/ckeditor5-build-classic';
@@ -18,7 +18,9 @@ interface ILanguage {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "./new-edit.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./new-edit.component.scss"],
 })
 export class AdminNewEditTermsComponent implements OnInit {

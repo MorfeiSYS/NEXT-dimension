@@ -1,5 +1,5 @@
-import { Component, OnInit } from "@angular/core";
-import { ToasterService } from "angular2-toaster";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import {
     AdminTelegramBridgeManageSelfhostedComponent,
     ManageSelfhostedTelegramBridgeDialogContext
@@ -10,7 +10,9 @@ import { TranslateService } from "@ngx-translate/core";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
+    standalone: false,
     templateUrl: "./telegram.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./telegram.component.scss"],
 })
 export class AdminTelegramBridgeComponent implements OnInit {

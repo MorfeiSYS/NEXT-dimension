@@ -59,7 +59,7 @@ import {
     HookshotWebhookBridgeConfigComponent
 } from "./configs/bridge/hookshot-webhook/hookshot-webhook.bridge.component";
 
-const routes: Routes = [
+export const routes: Routes = [
     {path: "", component: HomeComponent},
     {path: "riot", pathMatch: "full", redirectTo: "riot-app", data: {breadcrumb: "Home", name: "Integration manager"}},
     {path: "element", pathMatch: "full", redirectTo: "riot-app", data: {breadcrumb: "Home", name: "Integration manager"}},
@@ -342,5 +342,3 @@ const routes: Routes = [
         ]
     },
 ];
-
-export const routing = RouterModule.forRoot(routes);

@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { BridgeComponent } from "../bridge.component";
 import { TelegramApiService } from "../../../shared/services/integrations/telegram-api.service";
 import { FE_PortalInfo } from "../../../shared/models/telegram";
@@ -30,7 +30,9 @@ interface TelegramConfig {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "telegram.bridge.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["telegram.bridge.component.scss"],
 })
 export class TelegramBridgeConfigComponent extends BridgeComponent<TelegramConfig> {

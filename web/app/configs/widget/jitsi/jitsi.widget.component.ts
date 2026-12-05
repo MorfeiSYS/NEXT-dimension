@@ -1,6 +1,6 @@
 import { DISABLE_AUTOMATIC_WRAPPING, WidgetComponent } from "../widget.component";
 import { EditableWidget, WIDGET_JITSI } from "../../../shared/models/widget";
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { FE_JitsiWidget } from "../../../shared/models/integration";
 import { SessionStorage } from "../../../shared/SessionStorage";
 import { NameService } from "../../../shared/services/name.service";
@@ -8,7 +8,9 @@ import * as url from "url";
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     templateUrl: "jitsi.widget.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["jitsi.widget.component.scss"],
 })
 export class JitsiWidgetConfigComponent extends WidgetComponent {

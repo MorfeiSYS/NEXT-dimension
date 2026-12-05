@@ -1,5 +1,5 @@
 import { GET, Path, POST, QueryParam } from "typescript-rest";
-import * as request from "request";
+import { appendQueryParams, mergeSetCookieHeaders } from "../../utils/HttpClient";
 import { LogService } from "matrix-bot-sdk";
 import { URL } from "url";
 import { BigBlueButtonGetJoinUrlRequest } from "../../models/Widget";
@@ -20,6 +20,8 @@ import { MatrixStickerBot } from "../../matrix/MatrixStickerBot";
  */
 @Path("/api/v1/dimension/bigbluebutton")
 export class DimensionBigBlueButtonService {
+
+    private greenlightCookieHeader = "";
 
     /**
      * A regex used for extracting the authenticity token from the HTML of a
@@ -124,6 +126,7 @@ export class DimensionBigBlueButtonService {
         LogService.info("BigBlueButton", "MeetingID: " + greenlightMeetingID);
         LogService.info("BigBlueButton", "Name given from client: " + fullName);
 
+        this.greenlightCookieHeader = "";
         // Query the URL the user has given us
         let response = await this.doRequest("GET", greenlightURL);
         if (!response || !response.body) {
@@ -408,39 +411,43 @@ export class DimensionBigBlueButtonService {
         body?: any,
         followRedirect = true,
     ): Promise<any> {
-        // Query a URL, expecting an HTML response in return
-        return new Promise((resolve, reject) => {
-            request({
-                method: method,
-                url: url,
-                qs: qs,
-                body: body,
-                followRedirect: followRedirect,
-                jar: true, // remember cookies between requests
-                json: false, // expect html
+        const requestUrl = appendQueryParams(url, qs);
+        const headers: Record<string, string> = {};
+        if (this.greenlightCookieHeader) {
+            headers.Cookie = this.greenlightCookieHeader;
+        }
+        if (body !== undefined) {
+            headers["Content-Type"] = "application/json";
+        }
 
-            }, (err, res, _body) => {
-                try {
-                    if (err) {
-                        LogService.error("BigBlueButtonWidget", "Error calling " + url);
-                        LogService.error("BigBlueButtonWidget", err);
-                        reject(err);
-                    } else if (!res) {
-                        LogService.error("BigBlueButtonWidget", "There is no response for " + url);
-                        reject(new Error("No response provided - is the service online?"));
-                    } else if (res.statusCode !== 200 && res.statusCode !== 302) {
-                        LogService.error("BigBlueButtonWidget", "Got status code " + res.statusCode + " when calling " + url);
-                        LogService.error("BigBlueButtonWidget", res.body);
-                        reject({body: res.body, status: res.statusCode});
-                    } else {
-                        resolve({body: res.body, response: res});
-                    }
-                } catch (e) {
-                    LogService.error("BigBlueButtonWidget", e);
-                    reject(e);
-                }
-            });
+        const res = await fetch(requestUrl, {
+            method,
+            headers,
+            body: body !== undefined ? String(body) : undefined,
+            redirect: followRedirect ? "follow" : "manual",
         });
+
+        const setCookies = typeof res.headers.getSetCookie === "function" ? res.headers.getSetCookie() : [];
+        if (setCookies.length > 0) {
+            this.greenlightCookieHeader = mergeSetCookieHeaders(this.greenlightCookieHeader, setCookies);
+        }
+
+        const responseBody = await res.text();
+        if (res.status !== 200 && res.status !== 302) {
+            LogService.error("BigBlueButtonWidget", "Got status code " + res.status + " when calling " + requestUrl);
+            LogService.error("BigBlueButtonWidget", responseBody);
+            throw {body: responseBody, status: res.status};
+        }
+
+        return {
+            body: responseBody,
+            response: {
+                statusCode: res.status,
+                headers: {
+                    location: res.headers.get("location"),
+                },
+            },
+        };
     }
 
     private getHTTPAvatarUrlFromMXCUrl(mxc: string): string {

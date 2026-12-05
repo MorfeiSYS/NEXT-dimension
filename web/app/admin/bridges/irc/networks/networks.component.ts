@@ -1,6 +1,6 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
-import { ToasterService } from "angular2-toaster";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { FE_IrcBridge } from "../../../../shared/models/irc";
 import { AdminIrcApiService } from "../../../../shared/services/admin/admin-irc-api.service";
 import { TranslateService } from "@ngx-translate/core";
@@ -18,7 +18,9 @@ interface LocalNetwork {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "./networks.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./networks.component.scss"],
 })
 export class AdminIrcBridgeNetworksComponent {

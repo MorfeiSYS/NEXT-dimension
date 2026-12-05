@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { BridgeComponent } from "../bridge.component";
 import { FE_Webhook } from "../../../shared/models/webhooks";
 import { WebhooksApiService } from "../../../shared/services/integrations/webhooks-api.service";
@@ -11,7 +11,9 @@ interface WebhooksConfig {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "webhooks.bridge.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["webhooks.bridge.component.scss"],
 })
 export class WebhooksBridgeConfigComponent extends BridgeComponent<WebhooksConfig> {
@@ -28,7 +30,7 @@ export class WebhooksBridgeConfigComponent extends BridgeComponent<WebhooksConfi
 
         try {
             await this.scalar.inviteUser(this.roomId, this.newConfig.botUserId);
-        } catch (e) {
+        } catch (e: any) {
             if (!e.response || !e.response.error || !e.response.error._error ||
                 e.response.error._error.message.indexOf("already in the room") === -1) {
                 this.isBusy = false;

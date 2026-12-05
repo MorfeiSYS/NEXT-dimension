@@ -1,67 +1,53 @@
 ![dimension](https://t2bot.io/_matrix/media/r0/download/t2l.io/b3101d429588673087f457a4bdd52f45)
 
+**NEXT-dimension** — maintained fork of [matrix-dimension](https://github.com/turt2live/matrix-dimension) by [MorfeiSYS](https://github.com/MorfeiSYS/NEXT-dimension): an integration manager for Matrix clients such as Element.
 
-An open source integration manager for matrix clients, like Element. Community discussion in [#dimension:t2bot.io](https://matrix.to/#/#dimension:t2bot.io) on Matrix.
+[![CI](https://github.com/MorfeiSYS/NEXT-dimension/actions/workflows/ci.yml/badge.svg)](https://github.com/MorfeiSYS/NEXT-dimension/actions/workflows/ci.yml)
 
-# 🚨 Project archived
+## Status
 
-Please be aware that Dimension is no longer formally maintained. Bugs are not being looked at, and features are not being implemented.
-There is no active support for the project either, and deploying it is difficult and possibly subject to security issues.
+This fork is actively maintained for modern Node.js, Synapse **1.90+**, and current Element Web. The [upstream Dimension project](https://github.com/turt2live/matrix-dimension) is archived; see **Upstream status** below.
 
-At a future date, Dimension may be replaced or made obsolete, however this is not planned for the immediate horizon.
+| Component | Supported / tested |
+|-----------|-------------------|
+| Node.js | **>= 24** (Docker: Node 24 Alpine) |
+| Synapse | **>= 1.90** (manual checklist: Synapse `1.90.x` min and `latest`) |
+| Element | Web / Desktop (integration manager UI) |
+| Angular (admin UI) | 22.x |
 
-Chances are you don't need an integration manager though:
+## Installing / running your own
 
-* Widgets can be added to rooms with Element Web/Desktop with `/addwidget`
-* Self-hosted bots and bridges can be managed entirely by commands
-* Stickers are best supported by https://github.com/maunium/stickerpicker
+See [docs/installing.md](./docs/installing.md) for production setup (nginx, Docker, configuration).
 
-# Installing Dimension / Running your own
+Quick development: [docs/local.md](./docs/local.md).
 
-**This is no longer recommended to be run in your infrastructure.**
+Non-federated homeservers: [docs/unfederated.md](./docs/unfederated.md) (includes client-server OpenID userinfo before federation).
 
-See [docs/installing.md](./docs/installing.md) for more information on running Dimension.
+### "Could not contact integrations server"
 
-### "Could not contact integrations server" error
+1. **Federation** — If you are not unfederated, ensure federation and HTTPS are correct. Unfederated setups: [docs/unfederated.md](./docs/unfederated.md).
+2. **SRV / `.well-known`** — Dimension talks to the homeserver over HTTPS; verify delegation and federation URL.
+3. **Configuration** — `homeserver` name, appservice access token, `clientServerUrl`, and optional `federationUrl` in `config/production.yaml`.
+4. **Smoke test** — In Element, `/addwidget https://<your-dimension>/widgets/manager-test` in a private room.
 
-1. **Check that federation is enabled and working on your homeserver.** If you're not intentionally
-running Dimension in a non-federated environment, make sure that your homeserver is configured
-correctly. If you are running in a non-federated environment, consult [docs/unfederated.md](./docs/unfederated.md).
-2. **Check your SRV records and .well-known delegation.** If you are using SRV records to point to your
-federation port, make sure that the hostname and port are correct, and that HTTPS is listening on that
-port. Dimension will use the first record it sees and will only communicate over HTTPS. If you're using
-.well-known delegation for federation, double check that is set up correctly.
-3. **Verify the homeserver information in your configuration.** The name, access token, and client/
-server API URL all need to be set to point towards your homeserver. It may also be necessary to set the
-federation URL if you're running a private server.
-4. **Run the troubleshooter.** If you're on Element, type `/addwidget https://dimension.t2bot.io/widgets/manager-test`
-in a private room then click the button.
+## Do I need an integration manager?
 
-# Do I need an integrations manager?
+Integration managers guide users through widgets, bridges, stickers, and bots. You may still run your own when you self-host everything, need custom integrations, or operate a closed network.
 
-Integration managers aim to ease a user's interaction with the various services a homeserver may
-provide. Often times the integrations manager provided by Element, is more than suitable.
-However, there are a few cases where running your own makes more sense:
+## How it works
 
-* Wanting to self-host all aspects of your services (client, homeserver, and integrations)
-* Wanting to advertise custom bots specific to your homeserver
-* Corporate or closed environments where the default integration manager won't work
+The manager sits between clients and your integrations (bridges, bots, widgets). See upstream diagram in historical docs; architecture is unchanged from matrix-dimension.
 
-# How do integration managers work?
+## Development
 
-Integration managers sit between your users and your integrations (bots, bridges, etc). It helps guide
-users through the configuration of your integrations for their rooms. The integrations manager can only
-manage integrations it is configured for. For example, Modular can only provide configuration for the
-bridges and bots running on matrix.org, while Dimension can provide configuration for your own bots and
-bridges.
+See [DEVELOPMENT.md](./DEVELOPMENT.md). Builds: `npm ci && npm run build` (frontend and backend).
 
-The infrastructure diagram looks something like this:
-![infrastructure](https://t2bot.io/_matrix/media/r0/download/t2l.io/3bb5674d85ee22c070e36be0d9582b4d)
+Synapse regression notes: [test/synapse/SYNAPSE_CHECKLIST.md](./test/synapse/SYNAPSE_CHECKLIST.md) and `docker-compose.synapse-test.yml`.
 
-# Development
+## Upstream status
 
-For more information about working on Dimension, see DEVELOPMENT.md.
+matrix-dimension is **archived** upstream. NEXT-dimension carries security and platform updates; behavior is intended to stay compatible with Element’s integration manager flow unless noted in [CHANGELOG.md](./CHANGELOG.md).
 
-# License
+## License
 
-For information about Dimension's license, please see the LICENSE file included in this repository.
+GPL-3.0 — see [LICENSE](./LICENSE).

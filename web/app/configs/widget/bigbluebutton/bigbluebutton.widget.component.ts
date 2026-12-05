@@ -1,13 +1,15 @@
 import { DISABLE_AUTOMATIC_WRAPPING, WidgetComponent } from "../widget.component";
 import { EditableWidget, WIDGET_BIGBLUEBUTTON } from "../../../shared/models/widget";
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { FE_BigBlueButtonWidget } from "../../../shared/models/integration";
 import { SessionStorage } from "../../../shared/SessionStorage";
 import * as url from "url";
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     templateUrl: "bigbluebutton.widget.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["bigbluebutton.widget.component.scss"],
 })
 

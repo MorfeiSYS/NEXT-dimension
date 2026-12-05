@@ -4,7 +4,7 @@ import { Client } from "./models/client";
 import config from "../config";
 import { LogService } from "matrix-bot-sdk";
 import { Service } from "./models/service";
-import * as request from "request";
+import { httpRequest } from "../utils/HttpClient";
 import { MatrixLiteClient } from "../matrix/MatrixLiteClient";
 
 export class NebClient {
@@ -74,24 +74,17 @@ export class NebClient {
         if (!endpoint.startsWith("/")) endpoint = "/" + endpoint;
         LogService.info("NebClient", "Doing NEB call: " + adminUrl + endpoint);
 
-        return new Promise((resolve, reject) => {
-            request({
-                method: "POST",
-                url: adminUrl + endpoint,
-                json: body,
-            }, (err, res, _body) => {
-                if (err) {
-                    LogService.error("NebClient", "Error performing request");
-                    LogService.error("NebClient", err);
-                    reject(err);
-                } else if (res.statusCode !== 200) {
-                    LogService.error("NebClient", "Got status code " + res.statusCode + " while performing request");
-                    LogService.error("NebClient", res.body);
-                    reject(new Error("Request error"));
-                } else {
-                    resolve(res.body);
-                }
-            });
+        return httpRequest<T>({
+            method: "POST",
+            url: adminUrl + endpoint,
+            json: body,
+        }).then(res => {
+            if (res.statusCode !== 200) {
+                LogService.error("NebClient", "Got status code " + res.statusCode + " while performing request");
+                LogService.error("NebClient", res.body);
+                throw new Error("Request error");
+            }
+            return res.body;
         });
     }
 }

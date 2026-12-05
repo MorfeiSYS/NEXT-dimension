@@ -1,6 +1,6 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
-import { Subscription } from "rxjs/Subscription";
+import { Subscription } from "rxjs";
 import { ScalarWidgetApi } from "../../shared/services/scalar/scalar-widget.api";
 import { CapableWidget } from "../capable-widget";
 import { DomSanitizer, SafeUrl } from "@angular/platform-browser";
@@ -9,8 +9,10 @@ import { FE_BigBlueButtonCreateAndJoinMeeting, FE_BigBlueButtonJoin, } from "../
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     selector: "my-bigbluebutton-widget-wrapper",
     templateUrl: "bigbluebutton.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["bigbluebutton.component.scss"],
 })
 export class BigBlueButtonWidgetWrapperComponent

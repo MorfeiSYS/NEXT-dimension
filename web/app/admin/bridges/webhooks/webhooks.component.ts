@@ -1,5 +1,5 @@
-import { Component, OnInit } from "@angular/core";
-import { ToasterService } from "angular2-toaster";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import {
     AdminWebhooksBridgeManageSelfhostedComponent,
     ManageSelfhostedWebhooksBridgeDialogContext
@@ -10,7 +10,9 @@ import { TranslateService } from "@ngx-translate/core";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
+    standalone: false,
     templateUrl: "./webhooks.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./webhooks.component.scss"],
 })
 export class AdminWebhooksBridgeComponent implements OnInit {

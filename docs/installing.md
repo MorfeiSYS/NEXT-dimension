@@ -1,4 +1,6 @@
-## Installing Dimension
+## Installing NEXT-dimension
+
+> **Fork:** [MorfeiSYS/NEXT-dimension](https://github.com/MorfeiSYS/NEXT-dimension). Requires **Node.js >= 24**, **npm >= 10**, and **Synapse >= 1.90** (see [test/synapse/SYNAPSE_CHECKLIST.md](../test/synapse/SYNAPSE_CHECKLIST.md)).
 
 **Note**: Dimension is only supported in Element Web and Desktop at the moment. With some effort,
 it can be used in other clients or Element iOS/Android, though is not guaranteed to work. In future,
@@ -56,30 +58,25 @@ to do. See [unfederated.md](./unfederated.md) for more information.
 
 ### Step 1: Picking between Docker and building Dimension yourself
 
-Docker images are provided as `turt2live/matrix-dimension` and require fewer resources than building
-it yourself.
+Build the Docker image from this repository (`docker build -t next-dimension .`) or publish your own tag.
+The image uses prebuilt `sqlite3` and `sharp` binaries and does not install a C compiler or system libvips.
+Upstream `turt2live/matrix-dimension` images are outdated and not recommended for this fork.
 
 If you're using Docker, create a directory at `/etc/dimension` (or wherever you'd like - just remember
 where it is!).
 
-To build Dimension yourself, you'll need Node 10+, npm 6+, and 2-4gb of RAM. The following steps are enough
-to get you started:
+To build yourself, use **Node 24+**, **npm 10+**, and about **4 GB RAM** for the production frontend build:
+
 ```bash
-# Download dimension
-git clone https://github.com/turt2live/matrix-dimension.git
-cd matrix-dimension
-
-# Install dependencies
-npm install
-
-# Build it
+git clone https://github.com/MorfeiSYS/NEXT-dimension.git
+cd NEXT-dimension
+npm ci
 npm run build
 ```
 
 ### Step 2: Configuring Dimension
 
-**Docker**: Using [the default config](https://github.com/turt2live/matrix-dimension/blob/master/config/default.yaml)
-as an example, create a file at `/etc/dimension/config.yaml`.
+**Docker**: Using [config/default.yaml](../config/default.yaml) as an example, create `/etc/dimension/config.yaml`.
 
 **Building**: Copy `config/default.yaml` to `config/production.yaml`
 
@@ -105,7 +102,7 @@ database:
 
 **Docker**:
 ```bash
-docker run -d --name dimension -p 127.0.0.1:8184:8184 -v /etc/dimension:/data turt2live/matrix-dimension
+docker run -d --name dimension -p 127.0.0.1:8184:8184 -v /etc/dimension:/data next-dimension
 ```
 
 **Building**:

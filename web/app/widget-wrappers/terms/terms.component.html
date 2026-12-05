@@ -1,4 +1,8 @@
-<div *ngIf="isLoading">
+@if (isLoading) {
+  <div>
     <my-spinner></my-spinner>
-</div>
-<div *ngIf="!isLoading" [innerHTML]="html" class="terms"></div>
+  </div>
+}
+@if (!isLoading) {
+  <div [innerHTML]="html" class="terms"></div>
+}

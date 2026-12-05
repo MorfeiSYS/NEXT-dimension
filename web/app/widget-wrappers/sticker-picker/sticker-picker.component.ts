@@ -1,10 +1,10 @@
 import { animate, state, style, transition, trigger, } from "@angular/animations";
-import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, } from "@angular/core";
+import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { CapableWidget, WIDGET_API_VERSION_OPENID } from "../capable-widget";
 import { fromEvent } from "rxjs";
-import { distinctUntilChanged, filter, map, pairwise, share, throttleTime, } from "rxjs/operators";
-import { Subscription } from "rxjs/Subscription";
+import { distinctUntilChanged, filter, map, pairwise, share, throttleTime, } from "rxjs";
+import { Subscription } from "rxjs";
 import { ScalarWidgetApi } from "../../shared/services/scalar/scalar-widget.api";
 import { StickerApiService } from "../../shared/services/integrations/sticker-api.service";
 import { SessionStorage } from "../../shared/SessionStorage";
@@ -14,9 +14,11 @@ import { MediaService } from "../../shared/services/media.service";
 import { WIDGET_STICKER_PICKER } from "../../shared/models/widget";
 
 @Component({
+    standalone: false,
     selector: "my-generic-widget-wrapper",
     templateUrl: "sticker-picker.component.html",
     styleUrls: ["sticker-picker.component.scss"],
+    changeDetection: ChangeDetectionStrategy.Eager,
     animations: [
         trigger("hideList", [
             state("hidden", style({ opacity: 0, transform: "translateY(100%)" })),

@@ -1,0 +1,7 @@
+{
+  "name": "request-promise",
+  "version": "5.0.0",
+  "description": "Unused request-promise stub so matrix-bot-sdk does not install the deprecated package",
+  "main": "index.js",
+  "license": "Apache-2.0"
+}

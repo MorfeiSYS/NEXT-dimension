@@ -5,7 +5,7 @@ integration managers, and troubleshooting. The guide covers the happy path, thou
 Troubleshooting the system is best before jumping into support rooms: it helps build context on how all this works.
 
 Prerequisites:
-* A local Synapse.
+* A local Synapse **1.90+** (see `docker-compose.synapse-test.yml` for a reference stack).
 * A local Element Web.
 * All the other dependencies which would be required by a production install.
 

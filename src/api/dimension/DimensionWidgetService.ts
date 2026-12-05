@@ -5,7 +5,7 @@ import { promises as dnsPromises } from 'dns';
 import { ApiError } from "../ApiError";
 import config from "../../config";
 import { Netmask } from "netmask";
-import * as request from "request";
+import { httpRequest } from "../../utils/HttpClient";
 import { VERSION_DRAFT } from "../controllers/TermsController";
 import TermsRecord from "../../db/models/TermsRecord";
 import TermsTextRecord from "../../db/models/TermsTextRecord";
@@ -76,28 +76,24 @@ export class DimensionWidgetService {
         }
 
         // Now we need to verify we can actually make the request
-        await new Promise<ApiError | void>((resolve, reject) => {
-            request(checkUrl, (err, response) => {
-                if (err) {
-                    LogService.error("DimensionWidgetService", err);
-                    return reject(new ApiError(400, "Failed to contact host"));
+        try {
+            const response = await httpRequest({method: "GET", url: checkUrl, responseType: "text"});
+            if (response.statusCode >= 200 && response.statusCode < 300) {
+                const xFrameOptions = String(response.headers["x-frame-options"] || "").toLowerCase();
+                if (xFrameOptions === "sameorigin" || xFrameOptions === "deny") {
+                    throw new ApiError(400, "X-Frame-Options prevents embedding");
                 }
-
-                if (response.statusCode >= 200 && response.statusCode < 300) {
-                    // 200 OK
-                    const xFrameOptions = (response.headers["x-frame-options"] || '').toLowerCase();
-
-                    if (xFrameOptions === "sameorigin" || xFrameOptions === "deny") {
-                        return reject(new ApiError(400, "X-Frame-Options prevents embedding"));
-                    }
-
-                    resolve();
-                } else {
-                    LogService.debug("DimensionWidgetService", response.body);
-                    return reject(new ApiError(400, "Non-success status code returned"));
-                }
-            });
-        });
+            } else {
+                LogService.debug("DimensionWidgetService", response.body);
+                throw new ApiError(400, "Non-success status code returned");
+            }
+        } catch (err) {
+            if (err instanceof ApiError) {
+                throw err;
+            }
+            LogService.error("DimensionWidgetService", err);
+            throw new ApiError(400, "Failed to contact host");
+        }
 
         return {canEmbed: true};
     }

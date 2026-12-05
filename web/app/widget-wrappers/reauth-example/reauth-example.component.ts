@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from "@angular/core";
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { ScalarWidgetApi } from "../../shared/services/scalar/scalar-widget.api";
 import { CapableWidget, WIDGET_API_VERSION_OPENID } from "../capable-widget";
 import { ActivatedRoute } from "@angular/router";
@@ -8,8 +8,10 @@ import { FE_ScalarOpenIdRequestBody } from "../../shared/models/scalar-server-re
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     selector: "my-reauth-example-widget-wrapper",
     templateUrl: "reauth-example.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["reauth-example.component.scss"],
 })
 export class ReauthExampleWidgetWrapperComponent

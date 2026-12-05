@@ -1,5 +1,5 @@
-import { Component } from "@angular/core";
-import { ToasterService } from "angular2-toaster";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { FE_CustomSimpleBot } from "../../shared/models/admin-responses";
 import { AdminCustomSimpleBotsApiService } from "../../shared/services/admin/admin-custom-simple-bots-api.service";
 import { AddCustomBotDialogContext, AdminAddCustomBotComponent } from "./add/add.component";
@@ -7,7 +7,9 @@ import { TranslateService } from "@ngx-translate/core";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
+    standalone: false,
     templateUrl: "./custom-bots.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./custom-bots.component.scss"],
 })
 export class AdminCustomBotsComponent {

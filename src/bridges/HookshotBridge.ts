@@ -1,5 +1,5 @@
 import { LogService } from "matrix-bot-sdk";
-import * as request from "request";
+import { httpRequest } from "../utils/HttpClient";
 import { HookshotConnectionsResponse, HookshotConnectionTypeDefinition } from "./models/hookshot";
 import { IHookshotBridgeRecord } from "../db/models/IHookshotBridgeRecord";
 
@@ -40,38 +40,18 @@ export abstract class HookshotBridge {
         if (qs["userId"] === false) delete qs["userId"];
         else if (!qs["userId"]) qs["userId"] = this.requestingUserId;
 
-        return new Promise<T>((resolve, reject) => {
-            request({
-                method: method,
-                url: url,
-                qs: qs,
-                json: body,
-                headers: {
-                    "Authorization": `Bearer ${bridge.sharedSecret}`,
-                },
-            }, (err, res, _body) => {
-                try {
-                    if (err) {
-                        LogService.error("HookshotBridge", "Error calling" + url);
-                        LogService.error("HookshotBridge", err);
-                        reject(err);
-                    } else if (!res) {
-                        LogService.error("HookshotBridge", "There is no response for " + url);
-                        reject(new Error("No response provided - is the service online?"));
-                    } else if (res.statusCode !== 200 && res.statusCode !== 202) {
-                        LogService.error("HookshotBridge", "Got status code " + res.statusCode + " when calling " + url);
-                        LogService.error("HookshotBridge", res.body);
-                        if (typeof (res.body) === "string") res.body = JSON.parse(res.body);
-                        reject({errBody: res.body, error: new Error("Request failed")});
-                    } else {
-                        if (typeof (res.body) === "string") res.body = JSON.parse(res.body);
-                        resolve(res.body);
-                    }
-                } catch (e) {
-                    LogService.error("HookshotBridge", e);
-                    reject(e);
-                }
-            });
+        const res = await httpRequest<T>({
+            method,
+            url,
+            qs,
+            json: body,
+            headers: {"Authorization": `Bearer ${bridge.sharedSecret}`},
         });
+        if (res.statusCode !== 200 && res.statusCode !== 202) {
+            LogService.error("HookshotBridge", "Got status code " + res.statusCode + " when calling " + url);
+            LogService.error("HookshotBridge", res.body);
+            throw {errBody: res.body, error: new Error("Request failed")};
+        }
+        return res.body;
     }
 }

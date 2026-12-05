@@ -1,5 +1,5 @@
-import { Component, OnInit } from "@angular/core";
-import { ToasterService } from "angular2-toaster";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { AdminIrcApiService } from "../../../shared/services/admin/admin-irc-api.service";
 import { FE_Upstream } from "../../../shared/models/admin-responses";
 import { AdminUpstreamApiService } from "../../../shared/services/admin/admin-upstream-api.service";
@@ -10,7 +10,9 @@ import { TranslateService } from "@ngx-translate/core";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
+    standalone: false,
     templateUrl: "./irc.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./irc.component.scss"],
 })
 export class AdminIrcBridgeComponent implements OnInit {

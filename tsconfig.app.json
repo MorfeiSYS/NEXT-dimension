@@ -2,7 +2,13 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "baseUrl": "./web",
+    "paths": {
+      "app/shared/toaster/toaster.service": ["app/shared/toaster/toaster.service.ts"]
+    },
+    "moduleResolution": "bundler",
     "outDir": "./build/web",
+    "skipLibCheck": true,
+    "ignoreDeprecations": "6.0",
     "types": ["bluebird", "body-parser", "jquery", "validator"]
   },
   "files": [
@@ -11,5 +17,13 @@
   ],
   "include": [
     "web/**/*.d.ts"
-  ]
+  ],
+  "angularCompilerOptions": {
+    "extendedDiagnostics": {
+      "checks": {
+        "nullishCoalescingNotNullable": "suppress",
+        "optionalChainNotNullable": "suppress"
+      }
+    }
+  }
 }

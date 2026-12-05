@@ -1,7 +1,7 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { AdminAppserviceApiService } from "../../../shared/services/admin/admin-appservice-api.service";
 import { AdminNebApiService } from "../../../shared/services/admin/admin-neb-api.service";
-import { ToasterService } from "angular2-toaster";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import {
     AdminNebAppserviceConfigComponent,
@@ -12,7 +12,9 @@ import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 
 
 @Component({
+    standalone: false,
     templateUrl: "./add-selfhosted.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./add-selfhosted.component.scss"],
 })
 export class AdminAddSelfhostedNebComponent {

@@ -1,10 +1,12 @@
 import { WidgetComponent } from "../widget.component";
 import { EditableWidget, WIDGET_TWITCH } from "../../../shared/models/widget";
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     templateUrl: "twitch.widget.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["twitch.widget.component.scss"],
 })
 export class TwitchWidgetConfigComponent extends WidgetComponent {

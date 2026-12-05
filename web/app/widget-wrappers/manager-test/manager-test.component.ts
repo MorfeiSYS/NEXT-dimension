@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from "@angular/core";
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { ScalarWidgetApi } from "../../shared/services/scalar/scalar-widget.api";
 import { CapableWidget, WIDGET_API_VERSION_OPENID } from "../capable-widget";
 import { ActivatedRoute } from "@angular/router";
@@ -6,8 +6,10 @@ import { ScalarServerApiService } from "../../shared/services/scalar/scalar-serv
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     selector: "my-reauth-example-widget-wrapper",
     templateUrl: "manager-test.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["manager-test.component.scss"],
 })
 export class ManagerTestWidgetWrapperComponent

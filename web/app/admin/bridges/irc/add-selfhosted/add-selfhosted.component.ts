@@ -1,6 +1,6 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
-import { ToasterService } from "angular2-toaster";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { AdminIrcApiService } from "../../../../shared/services/admin/admin-irc-api.service";
 import { TranslateService } from "@ngx-translate/core";
 
@@ -10,7 +10,9 @@ export interface AddSelfhostedIrcBridgeDialogContextt {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "./add-selfhosted.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./add-selfhosted.component.scss"],
 })
 export class AdminIrcBridgeAddSelfhostedComponent {

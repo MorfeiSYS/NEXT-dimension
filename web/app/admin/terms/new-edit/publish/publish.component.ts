@@ -1,5 +1,5 @@
-import { Component } from "@angular/core";
-import { ToasterService } from "angular2-toaster";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { TranslateService } from "@ngx-translate/core";
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
 
@@ -7,7 +7,9 @@ export interface AdminTermsNewEditPublishDialogContext {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "./publish.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./publish.component.scss"],
 })
 export class AdminTermsNewEditPublishDialogComponent {

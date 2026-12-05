@@ -1,11 +1,11 @@
 import { promises as dnsPromises } from 'dns';
 import { LogService } from "matrix-bot-sdk";
 import { Cache, CACHE_FEDERATION } from "../MemoryCache";
-import * as request from "request";
 import config from "../config";
 import splitHost from 'split-host';
-import * as requestPromise from "request-promise";
 import { isIP } from "net";
+import { httpRequest } from "../utils/HttpClient";
+import { toClientR0, toClientV3 } from "./MatrixApiPaths";
 
 export interface IFederationConnectionInfo {
     hostname: string;
@@ -65,8 +65,13 @@ export async function getFederationConnInfo(serverName: string): Promise<IFedera
 
     // Step 3: if the hostname is not an IP address and no explicit port is given, do .well-known
     try {
-        let result = await requestPromise(`https://${hp.host}/.well-known/matrix/server`);
-        if (typeof (result) === 'string') result = JSON.parse(result);
+        const wkResponse = await httpRequest({
+            method: "GET",
+            url: `https://${hp.host}/.well-known/matrix/server`,
+            responseType: "json",
+        });
+        let result: any = wkResponse.body;
+        if (typeof (result) === "string") result = JSON.parse(result);
         const wkServerAddr = result['m.server'];
         if (wkServerAddr) {
             const wkHp = splitHost(wkServerAddr);
@@ -151,65 +156,71 @@ export async function getFederationConnInfo(serverName: string): Promise<IFedera
 export async function doFederatedApiCall(method: string, serverName: string, endpoint: string, query?: object, body?: object): Promise<any> {
     const federationInfo = await getFederationConnInfo(serverName);
     LogService.info("matrix", "Doing federated API call: " + federationInfo.url + endpoint);
-    return new Promise((resolve, reject) => {
-        request({
-            method: method,
-            url: federationInfo.url + endpoint,
-            qs: query,
-            json: body,
-            headers: {
-                "Host": federationInfo.hostname,
-            },
-        }, (err, res, _body) => {
-            if (err) {
-                LogService.error("matrix", "Error calling " + endpoint);
-                LogService.error("matrix", err);
-                reject(err);
-            } else if (res.statusCode !== 200) {
-                LogService.error("matrix", "Got status code " + res.statusCode + " while calling federated endpoint " + endpoint);
-                reject(new Error("Error in request: invalid status code"));
-            } else {
-                if (typeof (res.body) === "string") res.body = JSON.parse(res.body);
-                resolve(res.body);
-            }
-        });
+    const res = await httpRequest({
+        method,
+        url: federationInfo.url + endpoint,
+        qs: query as Record<string, unknown>,
+        json: body,
+        headers: {"Host": federationInfo.hostname},
     });
+    if (res.statusCode < 200 || res.statusCode >= 300) {
+        LogService.error("matrix", "Got status code " + res.statusCode + " while calling federated endpoint " + endpoint);
+        throw new Error("Error in request: invalid status code");
+    }
+    return res.body;
+}
+
+async function doClientApiCallOnce(method: string, endpoint: string, query?: object, body?: object | Buffer, contentType = "application/octet-stream"): Promise<any> {
+    let baseUrl = config.homeserver.clientServerUrl;
+    if (baseUrl.endsWith("/")) baseUrl = baseUrl.substring(0, baseUrl.length - 1);
+    LogService.info("matrix", "Doing client API call: " + baseUrl + endpoint);
+
+    const opts: import("../utils/HttpClient").HttpRequestOpts = {
+        method,
+        url: baseUrl + endpoint,
+        qs: query as Record<string, unknown>,
+    };
+    if (Buffer.isBuffer(body)) {
+        opts.body = body;
+        opts.contentType = contentType;
+        opts.responseType = "json";
+    } else if (body !== undefined) {
+        opts.json = body;
+    }
+
+    const res = await httpRequest(opts);
+    if (res.statusCode === 204) {
+        return null;
+    }
+    if (res.statusCode < 200 || res.statusCode >= 300) {
+        LogService.error("matrix", "Got status code " + res.statusCode + " while calling client endpoint " + endpoint);
+        LogService.error("matrix", res.body);
+        const err: any = new Error("Error in request: invalid status code");
+        err.statusCode = res.statusCode;
+        err.body = res.body;
+        throw err;
+    }
+    return res.body;
+}
+
+function shouldFallbackToR0(err: any): boolean {
+    if (err?.statusCode === 404) {
+        return true;
+    }
+    const errcode = err?.body?.errcode;
+    return errcode === "M_UNRECOGNIZED";
 }
 
 export async function doClientApiCall(method: string, endpoint: string, query?: object, body?: object | Buffer, contentType = "application/octet-stream"): Promise<any> {
-    let url = config.homeserver.clientServerUrl;
-    if (url.endsWith("/")) url = url.substring(0, url.length - 1);
-    LogService.info("matrix", "Doing client API call: " + url + endpoint);
-
-    const requestOptions = {
-        method: method,
-        url: url + endpoint,
-        qs: query,
-    };
-    if (Buffer.isBuffer(body)) {
-        requestOptions["body"] = body;
-        requestOptions["headers"] = {
-            "Content-Type": contentType,
-        };
-    } else {
-        requestOptions["json"] = true;
-        requestOptions["body"] = body;
+    const primary = toClientV3(endpoint);
+    const fallback = primary !== endpoint ? endpoint : toClientR0(primary);
+    try {
+        return await doClientApiCallOnce(method, primary, query, body, contentType);
+    } catch (e: any) {
+        if (primary === fallback || !shouldFallbackToR0(e)) {
+            throw e;
+        }
+        LogService.info("matrix", "Retrying client API call with r0 endpoint: " + fallback);
+        return doClientApiCallOnce(method, fallback, query, body, contentType);
     }
-
-    return new Promise((resolve, reject) => {
-        request(requestOptions, (err, res, _body) => {
-            if (err) {
-                LogService.error("matrix", "Error calling " + endpoint);
-                LogService.error("matrix", err);
-                reject(err);
-            } else if (res.statusCode !== 200) {
-                LogService.error("matrix", "Got status code " + res.statusCode + " while calling client endpoint " + endpoint);
-                LogService.error("matrix", res.body);
-                reject(new Error("Error in request: invalid status code"));
-            } else {
-                if (typeof (res.body) === "string") res.body = JSON.parse(res.body);
-                resolve(res.body);
-            }
-        });
-    });
 }
