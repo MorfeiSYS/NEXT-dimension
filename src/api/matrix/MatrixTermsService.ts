@@ -1,4 +1,4 @@
-import { Context, GET, Path, POST, Security, ServiceContext } from "typescript-rest";
+import { Context, GET, Path, POST, Security, ServiceContext } from "../rest";
 import { ROLE_USER } from "../security/MatrixSecurity";
 import TermsController, { ITermsResponse } from "../controllers/TermsController";
 

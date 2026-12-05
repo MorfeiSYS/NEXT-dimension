@@ -1,4 +1,4 @@
-import { Context, GET, Path, PathParam, POST, Security, ServiceContext } from "typescript-rest";
+import { Context, GET, Path, PathParam, POST, Security, ServiceContext } from "../rest";
 import { ApiError } from "../ApiError";
 import { DimensionIntegrationsService } from "../dimension/DimensionIntegrationsService";
 import { WidgetStore } from "../../db/WidgetStore";

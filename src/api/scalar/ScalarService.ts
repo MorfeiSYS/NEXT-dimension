@@ -1,4 +1,4 @@
-import { Context, GET, Path, POST, QueryParam, Security, ServiceContext } from "typescript-rest";
+import { Context, GET, Path, POST, QueryParam, Security, ServiceContext } from "../rest";
 import { ApiError } from "../ApiError";
 import { OpenId } from "../../models/OpenId";
 import { ScalarAccountResponse, ScalarRegisterResponse } from "../../models/ScalarResponses";

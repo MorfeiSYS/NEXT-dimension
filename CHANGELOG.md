@@ -16,6 +16,7 @@
 
 - Устранены все `no-shadow` (рефакторинг `getFederationConnInfo` через `cacheFedInfo`; заодно исправлена метка лога финального fallback), правило снова `error`.
 - Селекторы: ESLint принимает префиксы `app` и `my` (используемый в проекте), правила снова `error`.
+- REST-слой: `typescript-rest` (без поддержки, тянул уязвимые `multer`, `passport`, `yamljs` и др.) заменён собственным модулем `src/api/rest` на Express с тем же API декораторов (`@Path`, `@GET/@POST/@PUT/@DELETE`, `@PathParam/@QueryParam/@FormParam/@HeaderParam`, `@Context`, `@Security`, `Return`). Сервисы изменились только импортом. Все 129 эндпоинтов сохранены. Отличие: после ответа не вызывается `next()`. В `devDependencies` добавлен `@types/express`. Уязвимостей: 9 -> 4.
 - Сборка фронтенда: `@angular-devkit/build-angular` (webpack) заменён на `@angular/build:application` (esbuild); результат по-прежнему в `build/web`. Удалены пустой karma-таргет (`karma.conf.js`, `tsconfig.spec.json`, `web/test.ts`; spec-файлов нет). `embed-video` и `random-string` импортируются как default.
 - `start:apponly`: `ts-node-dev` заменён на `node --watch` + `ts-node` (`tsx` не подходит: esbuild не поддерживает `emitDecoratorMetadata`, нужный `sequelize-typescript`). Уязвимостей: 14 -> 9.
 - CKEditor: `@ckeditor/ckeditor5-build-classic` (снят с поддержки, уязвим) заменён на `ckeditor5` 49 + `@ckeditor/ckeditor5-angular` 13 (лицензия GPL, плагины в `new-edit.component.ts`, CSS в `angular.json`). Редактор политик без загрузки изображений.
@@ -103,6 +104,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Fixed all `no-shadow` violations (`getFederationConnInfo` refactored via `cacheFedInfo`; also fixed the final fallback log label); rule is `error` again.
 - Selectors: ESLint accepts `app` and `my` (project convention) prefixes; rules are `error` again.
+- REST layer: `typescript-rest` (unmaintained, pulled vulnerable `multer`, `passport`, `yamljs`, etc.) replaced with an in-house `src/api/rest` module on Express with the same decorator API (`@Path`, `@GET/@POST/@PUT/@DELETE`, `@PathParam/@QueryParam/@FormParam/@HeaderParam`, `@Context`, `@Security`, `Return`). Services only changed their import. All 129 endpoints preserved. Difference: `next()` is no longer called after a response is sent. Added `@types/express` to `devDependencies`. Vulnerabilities: 9 -> 4.
 - Frontend build: `@angular-devkit/build-angular` (webpack) replaced with `@angular/build:application` (esbuild); output still in `build/web`. Removed the empty karma target (`karma.conf.js`, `tsconfig.spec.json`, `web/test.ts`; there are no spec files). `embed-video` and `random-string` are imported as default.
 - `start:apponly`: `ts-node-dev` replaced with `node --watch` + `ts-node` (`tsx` does not fit: esbuild does not support `emitDecoratorMetadata`, which `sequelize-typescript` needs). Vulnerabilities: 14 -> 9.
 - CKEditor: `@ckeditor/ckeditor5-build-classic` (discontinued, vulnerable) replaced with `ckeditor5` 49 + `@ckeditor/ckeditor5-angular` 13 (GPL license, plugins in `new-edit.component.ts`, CSS in `angular.json`). Policy editor has no image upload.

@@ -1,4 +1,4 @@
-import { Context, GET, Path, POST, Security, ServiceContext } from "typescript-rest";
+import { Context, GET, Path, POST, Security, ServiceContext } from "../rest";
 import { OpenId } from "../../models/OpenId";
 import AccountController, { IAccountInfoResponse, IAccountRegisteredResponse } from "../controllers/AccountController";
 import { ILoggedInUser, ROLE_USER } from "../security/MatrixSecurity";

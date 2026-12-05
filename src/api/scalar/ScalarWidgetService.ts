@@ -1,4 +1,4 @@
-import { GET, Path, QueryParam, Security } from "typescript-rest";
+import { GET, Path, QueryParam, Security } from "../rest";
 import { LogService } from "matrix-bot-sdk";
 import { Cache, CACHE_WIDGET_TITLES } from "../../MemoryCache";
 import { MatrixLiteClient } from "../../matrix/MatrixLiteClient";

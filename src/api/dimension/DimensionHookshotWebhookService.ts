@@ -1,4 +1,4 @@
-import { Context, DELETE, Path, PathParam, POST, Security, ServiceContext } from "typescript-rest";
+import { Context, DELETE, Path, PathParam, POST, Security, ServiceContext } from "../rest";
 import { ApiError } from "../ApiError";
 import { LogService } from "matrix-bot-sdk";
 import { ROLE_USER } from "../security/MatrixSecurity";

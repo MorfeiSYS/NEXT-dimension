@@ -1,4 +1,4 @@
-import { GET, Path, PathParam, QueryParam } from "typescript-rest";
+import { GET, Path, PathParam, QueryParam } from "../rest";
 import { LogService } from "matrix-bot-sdk";
 import * as url from "url";
 import { promises as dnsPromises } from 'dns';

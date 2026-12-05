@@ -1,4 +1,4 @@
-import { Context, DELETE, GET, Path, PathParam, POST, Security, ServiceContext } from "typescript-rest";
+import { Context, DELETE, GET, Path, PathParam, POST, Security, ServiceContext } from "../rest";
 import { ApiError } from "../ApiError";
 import { LogService } from "matrix-bot-sdk";
 import { BridgedChannel, SlackBridge } from "../../bridges/SlackBridge";

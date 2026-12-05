@@ -1,4 +1,4 @@
-import { GET, Path, POST, QueryParam } from "typescript-rest";
+import { GET, Path, POST, QueryParam } from "../rest";
 import { appendQueryParams, mergeSetCookieHeaders } from "../../utils/HttpClient";
 import { LogService } from "matrix-bot-sdk";
 import { URL } from "url";

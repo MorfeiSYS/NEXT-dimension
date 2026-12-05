@@ -1,4 +1,4 @@
-import { GET, Path } from "typescript-rest";
+import { GET, Path } from "../rest";
 import { URL } from "url";
 import config from "../../config";
 
