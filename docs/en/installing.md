@@ -1,6 +1,6 @@
 ## Installing NEXT-dimension
 
-> **Fork:** [MorfeiSYS/NEXT-dimension](https://github.com/MorfeiSYS/NEXT-dimension). Requires **Node.js >= 24**, **npm >= 10**, and **Synapse >= 1.90** (see [test/synapse/SYNAPSE_CHECKLIST.md](../test/synapse/SYNAPSE_CHECKLIST.md)).
+> **Fork:** [MorfeiSYS/NEXT-dimension](https://github.com/MorfeiSYS/NEXT-dimension). Requires **Node.js >= 24**, **npm >= 10**, and **Synapse >= 1.90** (see [synapse_checklist.md](./synapse_checklist.md)).
 
 **Note**: Dimension is only supported in Element Web and Desktop at the moment. With some effort,
 it can be used in other clients or Element iOS/Android, though is not guaranteed to work. In future,
@@ -76,7 +76,7 @@ npm run build
 
 ### Step 2: Configuring Dimension
 
-**Docker**: Using [config/default.yaml](../config/default.yaml) as an example, create `/etc/dimension/config.yaml`.
+**Docker**: Using [config/default.yaml](../../config/default.yaml) as an example, create `/etc/dimension/config.yaml`.
 
 **Building**: Copy `config/default.yaml` to `config/production.yaml`
 

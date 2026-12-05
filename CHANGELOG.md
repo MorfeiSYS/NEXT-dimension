@@ -4,6 +4,12 @@
 
 Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/).
 
+## [Unreleased]
+
+### Изменено
+
+- Документация на русском лежит в [docs/ru](./docs/ru/README.md). Ссылки из русского текста ведут на русские документы.
+
 ## [1.0.3] - 2026-12-06
 
 ### Изменено
@@ -47,7 +53,7 @@
 - Модуль `HttpClient` на Node `fetch` вместо устаревшего `request`.
 - Пути Matrix Client/Media API v3 с запасным вариантом r0 для Synapse 1.90+.
 - Двойной путь OpenID userinfo (сначала client-server, затем федерация).
-- `docker-compose.synapse-test.yml` и [test/synapse/SYNAPSE_CHECKLIST.md](./test/synapse/SYNAPSE_CHECKLIST.md).
+- `docker-compose.synapse-test.yml` и [docs/ru/synapse_checklist.md](./docs/ru/synapse_checklist.md).
 
 ### Изменено
 
@@ -64,6 +70,12 @@
 All notable changes to NEXT-dimension are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Changed
+
+- English documentation lives in [docs/en](./docs/en/README.md). Links in the English text go to the English documents.
 
 ## [1.0.3] - 2026-12-06
 
@@ -108,7 +120,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `HttpClient` module using Node `fetch` instead of deprecated `request`.
 - Matrix Client/Media API v3 paths with r0 fallback for Synapse 1.90+.
 - Dual-path OpenID userinfo (client-server, then federation).
-- `docker-compose.synapse-test.yml` and [test/synapse/SYNAPSE_CHECKLIST.md](./test/synapse/SYNAPSE_CHECKLIST.md).
+- `docker-compose.synapse-test.yml` and [docs/en/synapse_checklist.md](./docs/en/synapse_checklist.md).
 
 ### Changed
 

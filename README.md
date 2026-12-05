@@ -19,15 +19,15 @@
 
 ### Установка и запуск
 
-Продакшен (nginx, Docker, конфигурация): [docs/installing.md](./docs/installing.md).
+Продакшен (nginx, Docker, конфигурация): [docs/ru/installing.md](./docs/ru/installing.md).
 
-Быстрый старт для разработки: [docs/local.md](./docs/local.md).
+Быстрый старт для разработки: [docs/ru/local.md](./docs/ru/local.md).
 
-Нефедеративные домашний серверы: [docs/unfederated.md](./docs/unfederated.md) (сначала OpenID userinfo по client-server, затем федерация).
+Нефедеративные домашние серверы: [docs/ru/unfederated.md](./docs/ru/unfederated.md) (сначала OpenID userinfo по client-server, затем федерация).
 
 ### «Could not contact integrations server»
 
-1. **Федерация** — если сервер не нефедеративный, проверьте федерацию и HTTPS. Нефедеративные схемы: [docs/unfederated.md](./docs/unfederated.md).
+1. **Федерация** — если сервер не нефедеративный, проверьте федерацию и HTTPS. Нефедеративные схемы: [docs/ru/unfederated.md](./docs/ru/unfederated.md).
 2. **SRV / `.well-known`** — Dimension ходит на домашний сервер по HTTPS; проверьте делегирование и URL федерации.
 3. **Конфигурация** — имя `homeserver`, токен доступа appservice, `clientServerUrl` и необязательный `federationUrl` в `config/production.yaml`.
 4. **Дымовой тест** — в Element, в личной комнате: `/addwidget https://<your-dimension>/widgets/manager-test`.
@@ -42,13 +42,13 @@
 
 ### Разработка
 
-См. [DEVELOPMENT.md](./DEVELOPMENT.md). Сборка: `npm ci && npm run build` (фронтенд и бэкенд).
+См. [docs/ru/development.md](./docs/ru/development.md). Сборка: `npm ci && npm run build` (фронтенд и бэкенд).
 
-Заметки по регрессии Synapse: [test/synapse/SYNAPSE_CHECKLIST.md](./test/synapse/SYNAPSE_CHECKLIST.md) и `docker-compose.synapse-test.yml`.
+Заметки по регрессии Synapse: [docs/ru/synapse_checklist.md](./docs/ru/synapse_checklist.md) и `docker-compose.synapse-test.yml`.
 
 ### Статус upstream
 
-matrix-dimension **в архиве** у upstream. NEXT-dimension несёт обновления безопасности и платформы; поведение должно оставаться совместимым с потоком менеджера интеграций Element, если иное не указано в [CHANGELOG.md](./CHANGELOG.md).
+matrix-dimension **в архиве** у upstream. NEXT-dimension несёт обновления безопасности и платформы; поведение должно оставаться совместимым с потоком менеджера интеграций Element, если иное не указано в [журнале изменений](./CHANGELOG.md#журнал-изменений).
 
 ### Лицензия
 
@@ -71,15 +71,15 @@ This fork is actively maintained for modern Node.js, Synapse **1.90+**, and curr
 
 ### Installing / running your own
 
-See [docs/installing.md](./docs/installing.md) for production setup (nginx, Docker, configuration).
+See [docs/en/installing.md](./docs/en/installing.md) for production setup (nginx, Docker, configuration).
 
-Quick development: [docs/local.md](./docs/local.md).
+Quick development: [docs/en/local.md](./docs/en/local.md).
 
-Non-federated homeservers: [docs/unfederated.md](./docs/unfederated.md) (includes client-server OpenID userinfo before federation).
+Non-federated homeservers: [docs/en/unfederated.md](./docs/en/unfederated.md) (includes client-server OpenID userinfo before federation).
 
 ### "Could not contact integrations server"
 
-1. **Federation** — If you are not unfederated, ensure federation and HTTPS are correct. Unfederated setups: [docs/unfederated.md](./docs/unfederated.md).
+1. **Federation** — If you are not unfederated, ensure federation and HTTPS are correct. Unfederated setups: [docs/en/unfederated.md](./docs/en/unfederated.md).
 2. **SRV / `.well-known`** — Dimension talks to the homeserver over HTTPS; verify delegation and federation URL.
 3. **Configuration** — `homeserver` name, appservice access token, `clientServerUrl`, and optional `federationUrl` in `config/production.yaml`.
 4. **Smoke test** — In Element, `/addwidget https://<your-dimension>/widgets/manager-test` in a private room.
@@ -94,13 +94,13 @@ The manager sits between clients and your integrations (bridges, bots, widgets).
 
 ### Development
 
-See [DEVELOPMENT.md](./DEVELOPMENT.md). Builds: `npm ci && npm run build` (frontend and backend).
+See [docs/en/development.md](./docs/en/development.md). Builds: `npm ci && npm run build` (frontend and backend).
 
-Synapse regression notes: [test/synapse/SYNAPSE_CHECKLIST.md](./test/synapse/SYNAPSE_CHECKLIST.md) and `docker-compose.synapse-test.yml`.
+Synapse regression notes: [docs/en/synapse_checklist.md](./docs/en/synapse_checklist.md) and `docker-compose.synapse-test.yml`.
 
 ### Upstream status
 
-matrix-dimension is **archived** upstream. NEXT-dimension carries security and platform updates; behavior is intended to stay compatible with Element’s integration manager flow unless noted in [CHANGELOG.md](./CHANGELOG.md).
+matrix-dimension is **archived** upstream. NEXT-dimension carries security and platform updates; behavior is intended to stay compatible with Element’s integration manager flow unless noted in the [changelog](./CHANGELOG.md#changelog).
 
 ### License
 
