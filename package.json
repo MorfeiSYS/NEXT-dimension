@@ -11,7 +11,7 @@
     "ng": "ng",
     "start:web": "ng serve --configuration development --port 8082",
     "start:app": "npm run-script build && node build/app/index.js",
-    "start:apponly": "ts-node-dev --respawn --transpile-only --project tsconfig.backend.json ./src/index.ts",
+    "start:apponly": "node --watch --watch-path=src ./node_modules/ts-node/dist/bin.js --transpile-only --project tsconfig.backend.json ./src/index.ts",
     "build": "npm run-script build:web && npm run-script build:app",
     "build:web": "rimraf build/web && ng build --configuration production",
     "build:app": "rimraf build/app && tsc -p tsconfig.backend.json",
@@ -28,7 +28,6 @@
   },
   "author": "Travis Ralston",
   "dependencies": {
-    "@angular-devkit/build-angular": "^22.3.0",
     "@angular/animations": "^22.3.2",
     "@angular/common": "^22.3.2",
     "@angular/compiler": "^22.3.2",
@@ -96,6 +95,7 @@
     "@angular-eslint/eslint-plugin-template": "^22.8.0",
     "@angular-eslint/schematics": "^22.8.0",
     "@angular-eslint/template-parser": "^22.8.0",
+    "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.2",
     "@babel/core": "^7.15.0",
@@ -132,7 +132,6 @@
     "screenfull": "^5.1.0",
     "spinkit": "^2.0.1",
     "ts-node": "^10.2.1",
-    "ts-node-dev": "^1.1.8",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0"
   }

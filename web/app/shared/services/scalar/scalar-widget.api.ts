@@ -2,7 +2,7 @@ import { ScalarFromWidgetResponse, ScalarToWidgetRequest } from "../../models/sc
 import { ReplaySubject } from "rxjs";
 import { Subject } from "rxjs";
 import { FE_Sticker, FE_StickerPack } from "../../models/integration";
-import * as randomString from "random-string";
+import randomString from "random-string";
 
 export class ScalarWidgetApi {
 

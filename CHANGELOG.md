@@ -16,6 +16,8 @@
 
 - Устранены все `no-shadow` (рефакторинг `getFederationConnInfo` через `cacheFedInfo`; заодно исправлена метка лога финального fallback), правило снова `error`.
 - Селекторы: ESLint принимает префиксы `app` и `my` (используемый в проекте), правила снова `error`.
+- Сборка фронтенда: `@angular-devkit/build-angular` (webpack) заменён на `@angular/build:application` (esbuild); результат по-прежнему в `build/web`. Удалены пустой karma-таргет (`karma.conf.js`, `tsconfig.spec.json`, `web/test.ts`; spec-файлов нет). `embed-video` и `random-string` импортируются как default.
+- `start:apponly`: `ts-node-dev` заменён на `node --watch` + `ts-node` (`tsx` не подходит: esbuild не поддерживает `emitDecoratorMetadata`, нужный `sequelize-typescript`). Уязвимостей: 14 -> 9.
 - CKEditor: `@ckeditor/ckeditor5-build-classic` (снят с поддержки, уязвим) заменён на `ckeditor5` 49 + `@ckeditor/ckeditor5-angular` 13 (лицензия GPL, плагины в `new-edit.component.ts`, CSS в `angular.json`). Редактор политик без загрузки изображений.
 - `overrides`: `multer` ^2.5.0, `uuid` ^11.1.1, `node-fetch` ^2.7.0. Итого уязвимостей: 54 -> 14.
 - `sqlite3` 5 -> 6 (закрыт critical в `tar`): 60 -> 54 уязвимости, critical не осталось.
@@ -101,6 +103,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Fixed all `no-shadow` violations (`getFederationConnInfo` refactored via `cacheFedInfo`; also fixed the final fallback log label); rule is `error` again.
 - Selectors: ESLint accepts `app` and `my` (project convention) prefixes; rules are `error` again.
+- Frontend build: `@angular-devkit/build-angular` (webpack) replaced with `@angular/build:application` (esbuild); output still in `build/web`. Removed the empty karma target (`karma.conf.js`, `tsconfig.spec.json`, `web/test.ts`; there are no spec files). `embed-video` and `random-string` are imported as default.
+- `start:apponly`: `ts-node-dev` replaced with `node --watch` + `ts-node` (`tsx` does not fit: esbuild does not support `emitDecoratorMetadata`, which `sequelize-typescript` needs). Vulnerabilities: 14 -> 9.
 - CKEditor: `@ckeditor/ckeditor5-build-classic` (discontinued, vulnerable) replaced with `ckeditor5` 49 + `@ckeditor/ckeditor5-angular` 13 (GPL license, plugins in `new-edit.component.ts`, CSS in `angular.json`). Policy editor has no image upload.
 - `overrides`: `multer` ^2.5.0, `uuid` ^11.1.1, `node-fetch` ^2.7.0. Total vulnerabilities: 54 -> 14.
 - `sqlite3` 5 -> 6 (fixes the critical `tar` issue): 60 -> 54 vulnerabilities, no critical left.

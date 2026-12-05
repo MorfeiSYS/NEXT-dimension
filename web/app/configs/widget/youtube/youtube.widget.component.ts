@@ -1,7 +1,7 @@
 import { WidgetComponent } from "../widget.component";
 import { EditableWidget, WIDGET_YOUTUBE } from "../../../shared/models/widget";
 import { Component, ChangeDetectionStrategy } from "@angular/core";
-import * as embed from "embed-video";
+import embed from "embed-video";
 import $ from "jquery";
 import * as url from "url";
 import { TranslateService } from "@ngx-translate/core";
