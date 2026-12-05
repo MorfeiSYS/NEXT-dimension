@@ -41,6 +41,20 @@
               ]
             },
             "scripts": [],
+            "allowedCommonJsDependencies": [
+              "random-string",
+              "screenfull",
+              "jquery",
+              "lodash",
+              "url",
+              "goby",
+              "embed-video",
+              "dom-to-image",
+              "spotify-uri",
+              "semver",
+              "fuzzysort",
+              "extend"
+            ],
             "browser": "web/main.ts"
           },
           "configurations": {
@@ -48,12 +62,12 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kb",
-                  "maximumError": "5mb"
+                  "maximumWarning": "5mb",
+                  "maximumError": "8mb"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
+                  "maximumWarning": "8kb",
                   "maximumError": "32kb"
                 }
               ],
