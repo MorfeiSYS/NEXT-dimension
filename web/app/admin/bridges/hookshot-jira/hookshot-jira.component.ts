@@ -1,5 +1,5 @@
-import { Component, OnInit } from "@angular/core";
-import { ToasterService } from "angular2-toaster";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import {
     AdminHookshotJiraBridgeManageSelfhostedComponent,
     ManageSelfhostedHookshotJiraBridgeDialogContext
@@ -10,7 +10,9 @@ import { FE_HookshotJiraBridge } from "../../../shared/models/hookshot_jira";
 import { AdminHookshotJiraApiService } from "../../../shared/services/admin/admin-hookshot-jira-api.service";
 
 @Component({
+    standalone: false,
     templateUrl: "./hookshot-jira.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./hookshot-jira.component.scss"],
 })
 export class AdminHookshotJiraBridgeComponent implements OnInit {

@@ -1,5 +1,5 @@
 import { ComplexBotComponent } from "../complex-bot.component";
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { SessionStorage } from "../../../shared/SessionStorage";
 import { TranslateService } from "@ngx-translate/core";
 
@@ -21,7 +21,9 @@ interface LocalRepo {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "travisci.complex-bot.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["travisci.complex-bot.component.scss"],
 })
 export class TravisCiComplexBotConfigComponent extends ComplexBotComponent<TravisCiConfig> {

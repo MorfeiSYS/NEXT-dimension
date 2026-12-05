@@ -1,6 +1,10 @@
-<div *ngIf="botComponent.isLoading">
+@if (botComponent.isLoading) {
+  <div>
     <my-spinner></my-spinner>
-</div>
-<div *ngIf="!botComponent.isLoading">
+  </div>
+}
+@if (!botComponent.isLoading) {
+  <div>
     <ng-container *ngTemplateOutlet="botParamsTemplate"></ng-container>
-</div>
+  </div>
+}

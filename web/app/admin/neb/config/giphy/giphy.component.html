@@ -1,32 +1,36 @@
 <div class="modal-header">
-    <h4 class="modal-title" id="modal-basic-title">{{'Giphy Configuration' | translate}}</h4>
-    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="modal.close()"></button>
+  <h4 class="modal-title" id="modal-basic-title">{{'Giphy Configuration' | translate}}</h4>
+  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="modal.close()"></button>
 </div>
-<div class="modal-body" *ngIf="isLoading">
+@if (isLoading) {
+  <div class="modal-body">
     <my-spinner></my-spinner>
-</div>
-<div class="modal-body" *ngIf="!isLoading">
+  </div>
+}
+@if (!isLoading) {
+  <div class="modal-body">
     <label class="label-block">
-        {{'Api Key' | translate}}
-        <span class="text-muted ">{{'The API key from' | translate}} <a href="https://developers.giphy.com/" target="_blank">developers.giphy.com</a>.</span>
-        <input type="text" class="form-control"
-               placeholder="your_api_key_here"
-               [(ngModel)]="config.api_key" [disabled]="isUpdating"/>
-    </label>
-    <label class="label-block">
+      {{'Api Key' | translate}}
+      <span class="text-muted ">{{'The API key from' | translate}} <a href="https://developers.giphy.com/" target="_blank">developers.giphy.com</a>.</span>
+      <input type="text" class="form-control"
+        placeholder="your_api_key_here"
+        [(ngModel)]="config.api_key" [disabled]="isUpdating"/>
+      </label>
+      <label class="label-block">
         {{'Image Size' | translate}}
         <span class="text-muted ">{{'GIFs can be large, and sometimes it is more desirable to have them downsized.' | translate}}</span>
         <label class="checkbox">
-            <input type="checkbox" [(ngModel)]="config.use_downsized" [disabled]="isUpdating"/>
-            {{'Use downsized images' | translate}}
+          <input type="checkbox" [(ngModel)]="config.use_downsized" [disabled]="isUpdating"/>
+          {{'Use downsized images' | translate}}
         </label>
-    </label>
-</div>
-<div class="modal-footer">
+      </label>
+    </div>
+  }
+  <div class="modal-footer">
     <button type="button" (click)="save()" title="save" class="btn btn-primary btn-sm">
-        <i class="far fa-save"></i> {{'Save' | translate}}
+      <i class="far fa-save"></i> {{'Save' | translate}}
     </button>
     <button type="button" (click)="modal.close()" title="close" class="btn btn-secondary btn-sm">
-        <i class="far fa-times-circle"></i> {{'Cancel' | translate}}
+      <i class="far fa-times-circle"></i> {{'Cancel' | translate}}
     </button>
-</div>
+  </div>

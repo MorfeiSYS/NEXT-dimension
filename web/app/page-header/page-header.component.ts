@@ -1,11 +1,13 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { ActivatedRoute, NavigationEnd, PRIMARY_OUTLET, Router, } from "@angular/router";
 import { TranslateService } from "@ngx-translate/core";
-import { filter } from "rxjs/operators";
+import { filter } from "rxjs";
 
 @Component({
+    standalone: false,
     selector: "my-page-header",
     templateUrl: "./page-header.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./page-header.component.scss"],
 })
 export class PageHeaderComponent {

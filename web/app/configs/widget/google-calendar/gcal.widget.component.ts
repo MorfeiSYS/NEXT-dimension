@@ -1,10 +1,12 @@
 import { DISABLE_AUTOMATIC_WRAPPING, WidgetComponent } from "../widget.component";
 import { EditableWidget, WIDGET_GOOGLE_CALENDAR } from "../../../shared/models/widget";
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     templateUrl: "gcal.widget.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["gcal.widget.component.scss"],
 })
 export class GoogleCalendarWidgetConfigComponent extends WidgetComponent {

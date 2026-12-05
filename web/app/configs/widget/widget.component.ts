@@ -1,5 +1,5 @@
 import { convertScalarWidgetsToDtos, EditableWidget } from "../../shared/models/widget";
-import { ToasterService } from "angular2-toaster";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { ScalarClientApiService } from "../../shared/services/scalar/scalar-client-api.service";
 import { ServiceLocator } from "../../shared/registry/locator.service";
 import { SessionStorage } from "../../shared/SessionStorage";
@@ -262,7 +262,7 @@ export class WidgetComponent implements OnInit {
         // Make sure we call "before add" before validating the URL
         try {
             this.OnWidgetBeforeAdd(this.newWidget);
-        } catch (error) {
+        } catch (error: any) {
             this.translate.get(error.message).subscribe((res: string) => {
                 this.toaster.pop("warning", res);
             });
@@ -305,7 +305,7 @@ export class WidgetComponent implements OnInit {
         // Make sure we call "before add" before validating the URL
         try {
             this.OnWidgetBeforeEdit(widget);
-        } catch (error) {
+        } catch (error: any) {
             this.toaster.pop("warning", error.message);
             return;
         }

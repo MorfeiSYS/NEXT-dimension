@@ -1,14 +1,22 @@
-<div *ngIf="!hasOpenId" class="reauth-container">
+@if (!hasOpenId) {
+  <div class="reauth-container">
     <button type="button" (click)="onReauthStart()" class="btn btn-primary" [disabled]="busy">
-        {{'Click to start OpenID auth' | translate}}
+      {{'Click to start OpenID auth' | translate}}
     </button>
-</div>
-<div *ngIf="hasOpenId" class="reauth-container">
+  </div>
+}
+@if (hasOpenId) {
+  <div class="reauth-container">
     <p>{{'User ID:' | translate}} {{userId}}</p>
-</div>
+  </div>
+}
 <div class="reauth-container">
-    <p>{{stateMessage}}</p>
-    <p *ngIf="blocked">{{'You have blocked this widget from receiving credentials.' | translate}}</p>
-    <p *ngIf="error">{{'An error has occurred - see logs for details' | translate}}</p>
-    <small>Widget ID: {{widgetId}}</small>
+  <p>{{stateMessage}}</p>
+  @if (blocked) {
+    <p>{{'You have blocked this widget from receiving credentials.' | translate}}</p>
+  }
+  @if (error) {
+    <p>{{'An error has occurred - see logs for details' | translate}}</p>
+  }
+  <small>Widget ID: {{widgetId}}</small>
 </div>

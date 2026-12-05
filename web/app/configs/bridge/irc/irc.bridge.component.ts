@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { BridgeComponent } from "../bridge.component";
 import { FE_IrcBridgeAvailableNetworks } from "../../../shared/models/irc";
 import { IrcApiService } from "../../../shared/services/integrations/irc-api.service";
@@ -21,7 +21,9 @@ interface LocalChannel {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "irc.bridge.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["irc.bridge.component.scss"],
 })
 export class IrcBridgeConfigComponent extends BridgeComponent<IrcConfig> {

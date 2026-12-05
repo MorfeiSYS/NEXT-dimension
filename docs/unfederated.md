@@ -17,3 +17,7 @@ listeners:
 Afterwards, either configure your homeserver as though federation was enabled (create SRV records, for
 example) or make use of Dimension's `federationUrl` configuration option to point directly at the
 listener configured in Synapse.
+
+### OpenID / login
+
+NEXT-dimension resolves OpenID userinfo **client-server first** (`/_matrix/client/v3/userinfo` with r0 fallback), then **federation** (`/_matrix/federation/v1/openid/userinfo`). This matches Synapse setups that expose OpenID on the client listener without public federation—typical for unfederated installs when `federationUrl` points at your Synapse.

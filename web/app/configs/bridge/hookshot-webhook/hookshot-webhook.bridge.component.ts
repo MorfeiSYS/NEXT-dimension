@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { BridgeComponent } from "../bridge.component";
 import { ScalarClientApiService } from "../../../shared/services/scalar/scalar-client-api.service";
 import { TranslateService } from "@ngx-translate/core";
@@ -11,7 +11,9 @@ interface HookshotConfig {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "hookshot-webhook.bridge.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["hookshot-webhook.bridge.component.scss"],
 })
 export class HookshotWebhookBridgeConfigComponent extends BridgeComponent<HookshotConfig> {
@@ -28,7 +30,7 @@ export class HookshotWebhookBridgeConfigComponent extends BridgeComponent<Hooksh
 
         try {
             await this.scalar.inviteUser(this.roomId, this.newConfig.botUserId);
-        } catch (e) {
+        } catch (e: any) {
             if (!e.response || !e.response.error || !e.response.error._error ||
                 e.response.error._error.message.indexOf("already in the room") === -1) {
                 this.isBusy = false;

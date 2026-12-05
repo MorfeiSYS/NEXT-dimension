@@ -1,9 +1,11 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import * as screenfull from "screenfull";
 
 @Component({
+    standalone: false,
     selector: "my-fullscreen-button",
     templateUrl: "fullscreen-button.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["fullscreen-button.component.scss"],
 })
 export class FullscreenButtonComponent implements OnDestroy, OnInit {

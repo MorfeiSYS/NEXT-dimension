@@ -1,5 +1,5 @@
-import { Component, OnInit } from "@angular/core";
-import { ToasterService } from "angular2-toaster";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import {
     AdminHookshotWebhookBridgeManageSelfhostedComponent,
     ManageSelfhostedHookshotWebhookBridgeDialogContext
@@ -10,7 +10,9 @@ import { AdminHookshotWebhookApiService } from "../../../shared/services/admin/a
 import { FE_HookshotWebhookBridge } from "../../../shared/models/hookshot_webhook";
 
 @Component({
+    standalone: false,
     templateUrl: "./hookshot-webhook.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./hookshot-webhook.component.scss"],
 })
 export class AdminHookshotWebhookBridgeComponent implements OnInit {

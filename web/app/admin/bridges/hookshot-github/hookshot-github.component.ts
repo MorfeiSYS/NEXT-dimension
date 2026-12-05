@@ -1,5 +1,5 @@
-import { Component, OnInit } from "@angular/core";
-import { ToasterService } from "angular2-toaster";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import {
     AdminHookshotGithubBridgeManageSelfhostedComponent,
     ManageSelfhostedHookshotGithubBridgeDialogContext
@@ -10,7 +10,9 @@ import { AdminHookshotGithubApiService } from "../../../shared/services/admin/ad
 import { FE_HookshotGithubBridge } from "../../../shared/models/hookshot_github";
 
 @Component({
+    standalone: false,
     templateUrl: "./hookshot-github.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./hookshot-github.component.scss"],
 })
 export class AdminHookshotGithubBridgeComponent implements OnInit {

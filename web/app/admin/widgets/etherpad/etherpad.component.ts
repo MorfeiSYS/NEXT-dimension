@@ -1,12 +1,14 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { FE_EtherpadWidget } from "../../../shared/models/integration";
-import { ToasterService } from "angular2-toaster";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { AdminIntegrationsApiService } from "../../../shared/services/admin/admin-integrations-api.service";
 import { TranslateService } from "@ngx-translate/core";
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
+    standalone: false,
     templateUrl: "./etherpad.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./etherpad.component.scss", "../config-dialog.scss"],
 })
 export class AdminWidgetEtherpadConfigComponent implements OnInit {

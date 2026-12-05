@@ -1,12 +1,14 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
-import * as $ from "jquery";
+import $ from "jquery";
 
 declare let TradingView: any;
 
 @Component({
+    standalone: false,
     selector: "my-tradingview-widget-wrapper",
     templateUrl: "tradingview.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["tradingview.component.scss"],
 })
 export class TradingViewWidgetWrapperComponent implements OnInit {

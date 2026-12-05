@@ -1,6 +1,6 @@
 import { WidgetComponent } from "../widget.component";
 import { EditableWidget, WIDGET_ETHERPAD } from "../../../shared/models/widget";
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { FE_EtherpadWidget } from "../../../shared/models/integration";
 import { SessionStorage } from "../../../shared/SessionStorage";
 import { NameService } from "../../../shared/services/name.service";
@@ -8,7 +8,9 @@ import * as url from "url";
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     templateUrl: "etherpad.widget.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["etherpad.widget.component.scss"],
 })
 export class EtherpadWidgetConfigComponent extends WidgetComponent {

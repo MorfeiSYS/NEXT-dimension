@@ -1,10 +1,12 @@
 import { WidgetComponent } from "../widget.component";
 import { EditableWidget, WIDGET_GRAFANA } from "../../../shared/models/widget";
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     templateUrl: "grafana.widget.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["grafana.widget.component.scss"],
 })
 export class GrafanaWidgetConfigComponent extends WidgetComponent {

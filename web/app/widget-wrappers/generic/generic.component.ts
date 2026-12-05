@@ -1,11 +1,13 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { DomSanitizer, SafeUrl } from "@angular/platform-browser";
 import { WidgetApiService } from "../../shared/services/integrations/widget-api.service";
 
 @Component({
+    standalone: false,
     selector: "my-generic-widget-wrapper",
     templateUrl: "generic.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["generic.component.scss"],
 })
 export class GenericWidgetWrapperComponent {

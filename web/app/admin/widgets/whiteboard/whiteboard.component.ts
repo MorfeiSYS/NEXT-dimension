@@ -1,12 +1,14 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { FE_WhiteBoardWidget } from "../../../shared/models/integration";
-import { ToasterService } from "angular2-toaster";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { TranslateService } from "@ngx-translate/core";
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
 import { AdminIntegrationsApiService } from "../../../shared/services/admin/admin-integrations-api.service";
 
 @Component({
+    standalone: false,
     templateUrl: "./whiteboard.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./whiteboard.component.scss", "../config-dialog.scss"],
 })
 export class AdminWidgetWhiteboardConfigComponent implements OnInit {

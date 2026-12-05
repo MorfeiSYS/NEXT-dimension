@@ -1,6 +1,6 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
-import { ToasterService } from "angular2-toaster";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { AdminSlackApiService } from "../../../../shared/services/admin/admin-slack-api.service";
 import { TranslateService } from "@ngx-translate/core";
 
@@ -11,7 +11,9 @@ export interface ManageSelfhostedSlackBridgeDialogContext {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "./manage-selfhosted.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./manage-selfhosted.component.scss"],
 })
 export class AdminSlackBridgeManageSelfhostedComponent {

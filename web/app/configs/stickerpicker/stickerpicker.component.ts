@@ -1,14 +1,16 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { FE_UserStickerPack } from "../../shared/models/integration";
 import { StickerApiService } from "../../shared/services/integrations/sticker-api.service";
-import { ToasterService } from "angular2-toaster";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { MediaService } from "../../shared/services/media.service";
 import { ScalarClientApiService } from "../../shared/services/scalar/scalar-client-api.service";
 import { WIDGET_STICKER_PICKER } from "../../shared/models/widget";
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     templateUrl: "stickerpicker.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["stickerpicker.component.scss"],
 })
 export class StickerpickerComponent implements OnInit {

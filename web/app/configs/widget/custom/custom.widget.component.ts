@@ -1,10 +1,12 @@
 import { WidgetComponent } from "../widget.component";
 import { WIDGET_CUSTOM } from "../../../shared/models/widget";
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     templateUrl: "custom.widget.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["custom.widget.component.scss"],
 })
 export class CustomWidgetConfigComponent extends WidgetComponent {

@@ -8,7 +8,7 @@ import { MatrixLiteClient } from "../../matrix/MatrixLiteClient";
 import config from "../../config";
 import Sticker from "../../db/models/Sticker";
 import { LogService } from "matrix-bot-sdk";
-import * as sharp from "sharp";
+import sharp from "sharp";
 import { ROLE_ADMIN, ROLE_USER } from "../security/MatrixSecurity";
 
 interface SetEnabledRequest {

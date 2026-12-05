@@ -1,5 +1,5 @@
-import { Component, OnInit } from "@angular/core";
-import { ToasterService } from "angular2-toaster";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { FE_StickerPack } from "../../shared/models/integration";
 import { AdminStickersApiService } from "../../shared/services/admin/admin-stickers-api-service";
 import { AdminStickerPackPreviewComponent, StickerPackPreviewMoadlInstance } from "./preview/preview.component";
@@ -7,7 +7,9 @@ import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     templateUrl: "./sticker-packs.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./sticker-packs.component.scss"],
 })
 export class AdminStickerPacksComponent implements OnInit {

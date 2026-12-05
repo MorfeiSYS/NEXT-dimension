@@ -1,14 +1,12 @@
 // styles in src/style directory are applied to the whole page
 @import "../assets/fonts/inter.scss";
-@import "~bootstrap/scss/bootstrap";
-@import "~ngx-ui-switch/ui-switch.component.scss";
+@import "bootstrap/scss/bootstrap";
 @import "themes/themes";
 @import "components/icons";
 @import "components/ibox";
 @import "components/dialog";
 @import "components/bootstrap_override";
 @import "components/element";
-@import "~angular2-toaster/toaster";
 @import "riot";
 
 body {

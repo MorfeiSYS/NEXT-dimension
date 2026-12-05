@@ -1,9 +1,11 @@
 import { WidgetComponent } from "../widget.component";
-import { Component, ContentChild, Input, TemplateRef } from "@angular/core";
+import { Component, ContentChild, Input, TemplateRef, ChangeDetectionStrategy } from "@angular/core";
 
 @Component({
+    standalone: false,
     selector: "my-widget-config",
     templateUrl: "config-screen.widget.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["config-screen.widget.component.scss"],
 })
 export class ConfigScreenWidgetComponent {

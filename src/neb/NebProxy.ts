@@ -2,7 +2,7 @@ import { NebConfig } from "../models/neb";
 import NebIntegration from "../db/models/NebIntegration";
 import { NebStore } from "../db/NebStore";
 import { LogService } from "matrix-bot-sdk";
-import * as request from "request";
+import { httpRequest } from "../utils/HttpClient";
 import Upstream from "../db/models/Upstream";
 import UserScalarToken from "../db/models/UserScalarToken";
 import { NebClient } from "./NebClient";
@@ -333,26 +333,17 @@ export class NebProxy {
         const url = apiUrl + (endpoint.startsWith("/") ? endpoint : "/" + endpoint);
         LogService.info("NebProxy", "Doing upstream NEB request: " + url);
 
-        return new Promise<T>((resolve, reject) => {
-            request({
-                method: "POST",
-                url: url,
-                qs: {scalar_token: token.scalarToken},
-                json: body,
-            }, (err, res, _body) => {
-                if (err) {
-                    LogService.error("NebProxy", "Error calling" + url);
-                    LogService.error("NebProxy", err);
-                    reject(err);
-                } else if (res.statusCode !== 200) {
-                    LogService.error("NebProxy", "Got status code " + res.statusCode + " when calling " + url);
-                    LogService.error("NebProxy", res.body);
-                    reject(new Error("Request failed"));
-                } else {
-                    if (typeof (res.body) === "string") res.body = JSON.parse(res.body);
-                    resolve(res.body);
-                }
-            });
+        const res = await httpRequest<T>({
+            method: "POST",
+            url,
+            qs: {scalar_token: token.scalarToken},
+            json: body,
         });
+        if (res.statusCode !== 200) {
+            LogService.error("NebProxy", "Got status code " + res.statusCode + " when calling " + url);
+            LogService.error("NebProxy", res.body);
+            throw new Error("Request failed");
+        }
+        return res.body;
     }
 }

@@ -1,9 +1,9 @@
 import { ApplicationRef, Injector, NgModule } from "@angular/core";
-import { BreadcrumbModule } from "xng-breadcrumb";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { UiSwitchModule } from "ngx-ui-switch";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
-import { routing } from "./app.routing";
+import { AppRoutingModule } from "./app-routing.module";
+import { SharedModule } from "./shared/shared.module";
 import { FormsModule } from "@angular/forms";
 import { HttpClient, HttpClientModule } from "@angular/common/http";
 import { BrowserModule } from "@angular/platform-browser";
@@ -12,7 +12,8 @@ import { HomeComponent } from "./home/home.component";
 import { createNewHosts, removeNgStyles } from "@angularclass/hmr";
 import { ElementComponent } from "./element/element.component";
 import { ScalarClientApiService } from "./shared/services/scalar/scalar-client-api.service";
-import { ToasterModule, ToasterService } from "angular2-toaster";
+import { ToasterService } from "./shared/toaster/toaster.service";
+import { DimensionToasterModule } from "./shared/toaster/dimension-toaster.module";
 import { ScalarCloseComponent } from "./element/scalar-close/scalar-close.component";
 import { GenericWidgetWrapperComponent } from "./widget-wrappers/generic/generic.component";
 import { ToggleFullscreenDirective } from "./shared/directives/toggle-fullscreen.directive";
@@ -116,7 +117,6 @@ import { ReauthExampleWidgetWrapperComponent } from "./widget-wrappers/reauth-ex
 import { ManagerTestWidgetWrapperComponent } from "./widget-wrappers/manager-test/manager-test.component";
 import { AdminTermsApiService } from "./shared/services/admin/admin-terms-api.service";
 import { AdminTermsComponent } from "./admin/terms/terms.component";
-import { CKEditorModule } from "@ckeditor/ckeditor5-angular";
 import { AdminNewEditTermsComponent } from "./admin/terms/new-edit/new-edit.component";
 import { AdminTermsNewEditPublishDialogComponent } from "./admin/terms/new-edit/publish/publish.component";
 import { TermsWidgetWrapperComponent } from "./widget-wrappers/terms/terms.component";
@@ -125,8 +125,8 @@ import { BigBlueButtonWidgetWrapperComponent } from "./widget-wrappers/bigbluebu
 import { BigBlueButtonApiService } from "./shared/services/integrations/bigbluebutton-api.service";
 import { WhiteboardWidgetComponent } from "./configs/widget/whiteboard/whiteboard.widget.component";
 import { AdminWidgetWhiteboardConfigComponent } from "./admin/widgets/whiteboard/whiteboard.component";
-import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-import { TranslateHttpLoader } from "@ngx-translate/http-loader";
+import { provideTranslateService } from "@ngx-translate/core";
+import { provideTranslateHttpLoader } from "@ngx-translate/http-loader";
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { AdminHookshotGithubBridgeComponent } from "./admin/bridges/hookshot-github/hookshot-github.component";
 import {
@@ -153,31 +153,16 @@ import {
 } from "./configs/bridge/hookshot-webhook/hookshot-webhook.bridge.component";
 import { FieldComponent } from "./elements/field/field.component";
 
-// AoT requires an exported function for factories
-export function HttpLoaderFactory(http: HttpClient) {
-    return new TranslateHttpLoader(http);
-}
-
 @NgModule({
     imports: [
         BrowserModule,
         HttpClientModule,
         FormsModule,
-        routing,
-        NgbModule,
-        UiSwitchModule,
-        ToasterModule.forRoot(),
+        AppRoutingModule,
+        SharedModule,
+        DimensionToasterModule,
         BrowserAnimationsModule,
-        BreadcrumbModule,
-        CKEditorModule,
         FontAwesomeModule,
-        TranslateModule.forRoot({
-            loader: {
-                provide: TranslateLoader,
-                useFactory: HttpLoaderFactory,
-                deps: [HttpClient]
-            }
-        })
     ],
     declarations: [
         AppComponent,
@@ -306,31 +291,15 @@ export function HttpLoaderFactory(http: HttpClient) {
         AdminHookshotWebhookApiService,
         HookshotWebhookApiService,
         {provide: Window, useValue: window},
+        ...provideTranslateHttpLoader({prefix: "./assets/i18n/", suffix: ".json"}),
+        ...provideTranslateService({
+            fallbackLang: "en",
+            langs: ["en", "de"],
+        }),
 
         // Vendor
     ],
     bootstrap: [AppComponent],
-    entryComponents: [
-        AdminWidgetEtherpadConfigComponent,
-        AdminWidgetJitsiConfigComponent,
-        AdminNebAppserviceConfigComponent,
-        AdminNebGiphyConfigComponent,
-        AdminNebGuggyConfigComponent,
-        AdminNebGoogleConfigComponent,
-        AdminNebImgurConfigComponent,
-        AdminIrcBridgeNetworksComponent,
-        AdminIrcBridgeAddSelfhostedComponent,
-        AdminStickerPackPreviewComponent,
-        AdminTelegramBridgeManageSelfhostedComponent,
-        TelegramAskUnbridgeComponent,
-        TelegramCannotUnbridgeComponent,
-        AdminWebhooksBridgeManageSelfhostedComponent,
-        AdminAddCustomBotComponent,
-        AdminSlackBridgeManageSelfhostedComponent,
-        AdminLogoutConfirmationDialogComponent,
-        AdminTermsNewEditPublishDialogComponent,
-        AdminWidgetWhiteboardConfigComponent,
-    ]
 })
 export class AppModule {
     constructor(public appRef: ApplicationRef, injector: Injector) {

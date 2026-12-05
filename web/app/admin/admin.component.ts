@@ -1,9 +1,11 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { Router } from "@angular/router";
 import { AdminApiService } from "../shared/services/admin/admin-api.service";
 
 @Component({
+    standalone: false,
     templateUrl: "./admin.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./admin.component.scss"],
 })
 export class AdminComponent {

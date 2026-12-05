@@ -1,5 +1,5 @@
 import { Injectable, OnDestroy, OnInit } from "@angular/core";
-import { Subscription } from "rxjs/Subscription";
+import { Subscription } from "rxjs";
 import { ScalarWidgetApi } from "../shared/services/scalar/scalar-widget.api";
 import * as semver from "semver";
 import { FE_ScalarOpenIdRequestBody } from "../shared/models/scalar-server-responses";

@@ -1,5 +1,5 @@
-import { Component } from "@angular/core";
-import { ToasterService } from "angular2-toaster";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { FE_Appservice, FE_NebConfiguration } from "../../../shared/models/admin-responses";
 import { AdminAppserviceApiService } from "../../../shared/services/admin/admin-appservice-api.service";
 import { TranslateService } from "@ngx-translate/core";
@@ -10,7 +10,9 @@ export interface AppserviceConfigDialogContext {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "./appservice-config.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./appservice-config.component.scss"],
 })
 export class AdminNebAppserviceConfigComponent {

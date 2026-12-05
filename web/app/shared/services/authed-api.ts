@@ -1,4 +1,4 @@
-import { Observable } from "rxjs/Observable";
+import { Observable } from "rxjs";
 import { SessionStorage } from "../SessionStorage";
 import { HttpClient } from "@angular/common/http";
 

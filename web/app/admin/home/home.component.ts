@@ -1,13 +1,15 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { AdminApiService } from "../../shared/services/admin/admin-api.service";
 import { FE_DimensionConfig } from "../../shared/models/admin-responses";
-import { ToasterService } from "angular2-toaster";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { AdminLogoutConfirmationDialogComponent, } from "./logout-confirmation/logout-confirmation.component";
 import { TranslateService } from "@ngx-translate/core";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
+    standalone: false,
     templateUrl: "./home.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./home.component.scss"],
 })
 export class AdminHomeComponent {

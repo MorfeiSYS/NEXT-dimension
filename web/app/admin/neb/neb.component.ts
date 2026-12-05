@@ -1,5 +1,5 @@
-import { Component } from "@angular/core";
-import { ToasterService } from "angular2-toaster";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { AdminNebApiService } from "../../shared/services/admin/admin-neb-api.service";
 import { AdminUpstreamApiService } from "../../shared/services/admin/admin-upstream-api.service";
 import { AdminAppserviceApiService } from "../../shared/services/admin/admin-appservice-api.service";
@@ -13,7 +13,9 @@ import { TranslateService } from "@ngx-translate/core";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
+    standalone: false,
     templateUrl: "./neb.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./neb.component.scss"],
 })
 export class AdminNebComponent {

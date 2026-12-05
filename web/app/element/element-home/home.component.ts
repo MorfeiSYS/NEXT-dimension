@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { ScalarClientApiService } from "../../shared/services/scalar/scalar-client-api.service";
 import * as _ from "lodash";
@@ -8,7 +8,7 @@ import { IntegrationsRegistry } from "../../shared/registry/integrations.registr
 import { SessionStorage } from "../../shared/SessionStorage";
 import { AdminApiService } from "../../shared/services/admin/admin-api.service";
 import { IntegrationsApiService } from "../../shared/services/integrations/integrations-api.service";
-import { ToasterService } from "angular2-toaster";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { StickerApiService } from "../../shared/services/integrations/sticker-api.service";
 import { TranslateService } from "@ngx-translate/core";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
@@ -21,8 +21,10 @@ const CATEGORY_MAP = {
 };
 
 @Component({
+    standalone: false,
     selector: "my-element-home",
     templateUrl: "./home.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./home.component.scss"],
 })
 export class ElementHomeComponent {

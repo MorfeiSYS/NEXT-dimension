@@ -1,5 +1,5 @@
-import { Component, OnInit } from "@angular/core";
-import { ToasterService } from "angular2-toaster";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { AdminNebApiService } from "../../../../shared/services/admin/admin-neb-api.service";
 import { FE_NebConfiguration } from "../../../../shared/models/admin-responses";
 import { FE_Integration } from "../../../../shared/models/integration";
@@ -12,7 +12,9 @@ interface GoogleConfig {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "./google.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./google.component.scss", "../config-dialog.scss"],
 })
 export class AdminNebGoogleConfigComponent implements OnInit {

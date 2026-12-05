@@ -1,54 +1,52 @@
-FROM node:14.17.5-alpine AS builder
+FROM node:24-alpine AS builder
 
-LABEL maintainer="Andreas Peters <support@aventer.biz>"
-#Upstream URL: https://git.aventer.biz/AVENTER/docker-matrix-dimension
-
-WORKDIR /home/node/matrix-dimension
-
-RUN mkdir -p /home/node/matrix-dimension
-
-RUN apk --no-cache add python2 glib-dev make g++ vips-dev libc-dev
-
-COPY . /home/node/matrix-dimension
-
-RUN chown -R node /home/node/matrix-dimension
-
-USER node
-
-ENV CPATH=/usr/include/glib-2.0:/usr/lib/glib-2.0/include/
-
-RUN npm clean-install && \
-    node /home/node/matrix-dimension/scripts/convert-newlines.js /home/node/matrix-dimension/docker-entrypoint.sh  && \
-    NODE_ENV=production npm run-script build
-
-FROM node:14.17.5-alpine
+LABEL maintainer="MorfeiSYS/NEXT-dimension"
 
 WORKDIR /home/node/matrix-dimension
 
-COPY --from=builder /home/node/matrix-dimension/docker-entrypoint.sh /
+# Prebuilt sqlite3 (linuxmusl) and sharp (@img/*). No compiler toolchain:
+# a missing prebuild fails npm ci instead of falling through to node-gyp.
+ENV npm_config_build_from_source=false \
+    SHARP_IGNORE_GLOBAL_LIBVIPS=1
 
-COPY --from=builder /home/node/matrix-dimension/build /home/node/matrix-dimension/build
-COPY --from=builder /home/node/matrix-dimension/package* /home/node/matrix-dimension/
-COPY --from=builder /home/node/matrix-dimension/config /home/node/matrix-dimension/config
+COPY package.json package-lock.json ./
+COPY scripts ./scripts
+COPY docker-entrypoint.sh ./
 
-RUN chown -R node /home/node/matrix-dimension
-
-RUN mkdir /data && chown -R node /data
-
-RUN apk --no-cache add python2 glib-dev make g++ vips-dev libc-dev
-
-ENV CPATH=/usr/include/glib-2.0:/usr/lib/glib-2.0/include/
+RUN chown -R node:node /home/node/matrix-dimension
 
 USER node
 
-RUN npm clean-install --production
+COPY --chown=node:node . /home/node/matrix-dimension
 
-VOLUME ["/data"]
+RUN npm ci && \
+    node /home/node/matrix-dimension/scripts/convert-newlines.js /home/node/matrix-dimension/docker-entrypoint.sh && \
+    NODE_ENV=production npm run build
 
-# Ensure the database doesn't get lost to the container
+FROM node:24-alpine
+
+WORKDIR /home/node/matrix-dimension
+
+ENV npm_config_build_from_source=false \
+    SHARP_IGNORE_GLOBAL_LIBVIPS=1
+
+RUN mkdir -p /data && \
+    chown -R node:node /home/node/matrix-dimension /data
+
+COPY --from=builder --chown=node:node /home/node/matrix-dimension/docker-entrypoint.sh /docker-entrypoint.sh
+COPY --from=builder --chown=node:node /home/node/matrix-dimension/build ./build
+COPY --from=builder --chown=node:node /home/node/matrix-dimension/package.json /home/node/matrix-dimension/package-lock.json ./
+COPY --from=builder --chown=node:node /home/node/matrix-dimension/config ./config
+
+USER node
+
+RUN npm ci --omit=dev
+
 ENV DIMENSION_DB_PATH=/data/dimension.db
 
 EXPOSE 8184
-# CMD ["/bin/sh"]
-ENTRYPOINT ["/docker-entrypoint.sh"]
 
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:8184/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+
+ENTRYPOINT ["/docker-entrypoint.sh"]

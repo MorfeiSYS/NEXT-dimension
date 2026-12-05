@@ -1,0 +1,32 @@
+# Manual regression stack for Synapse compatibility (Dimension built on host).
+# Usage:
+#   npm run build
+#   docker compose -f docker-compose.synapse-test.yml up -d
+# See docs/installing.md for the smoke-test checklist.
+
+services:
+  synapse:
+    image: matrixdotorg/synapse:v1.90.0
+    volumes:
+      - ./test/synapse:/data
+    environment:
+      SYNAPSE_SERVER_NAME: localhost
+      SYNAPSE_REPORT_STATS: "no"
+    ports:
+      - "8008:8008"
+
+  synapse-latest:
+    profiles: ["latest"]
+    image: matrixdotorg/synapse:latest
+    volumes:
+      - ./test/synapse-latest:/data
+    environment:
+      SYNAPSE_SERVER_NAME: localhost
+      SYNAPSE_REPORT_STATS: "no"
+    ports:
+      - "8009:8008"
+
+  element:
+    image: vectorim/element-web:latest
+    ports:
+      - "8080:80"

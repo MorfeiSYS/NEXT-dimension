@@ -1,13 +1,15 @@
 import { WidgetComponent } from "../widget.component";
 import { EditableWidget, WIDGET_YOUTUBE } from "../../../shared/models/widget";
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import * as embed from "embed-video";
-import * as $ from "jquery";
+import $ from "jquery";
 import * as url from "url";
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     templateUrl: "youtube.widget.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["youtube.widget.component.scss"],
 })
 export class YoutubeWidgetConfigComponent extends WidgetComponent {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { BridgeComponent } from "../bridge.component";
 import { ScalarClientApiService } from "../../../shared/services/scalar/scalar-client-api.service";
 import { DomSanitizer, SafeUrl } from "@angular/platform-browser";
@@ -18,7 +18,9 @@ interface HookshotConfig {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "hookshot-jira.bridge.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["hookshot-jira.bridge.component.scss"],
 })
 export class HookshotJiraBridgeConfigComponent extends BridgeComponent<HookshotConfig> implements OnInit {
@@ -115,7 +117,7 @@ export class HookshotJiraBridgeConfigComponent extends BridgeComponent<HookshotC
 
         try {
             await this.scalar.inviteUser(this.roomId, this.bridge.config.botUserId);
-        } catch (e) {
+        } catch (e: any) {
             if (!e.response || !e.response.error || !e.response.error._error ||
                 e.response.error._error.message.indexOf("already in the room") === -1) {
                 this.isBusy = false;

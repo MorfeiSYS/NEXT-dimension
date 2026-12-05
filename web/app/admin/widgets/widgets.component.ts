@@ -1,6 +1,6 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { FE_Widget } from "../../shared/models/integration";
-import { ToasterService } from "angular2-toaster";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { AdminWidgetEtherpadConfigComponent } from "./etherpad/etherpad.component";
 import { AdminWidgetJitsiConfigComponent } from "./jitsi/jitsi.component";
 import { AdminIntegrationsApiService } from "../../shared/services/admin/admin-integrations-api.service";
@@ -13,7 +13,9 @@ export interface WidgetConfigDialogContext {
 }
 
 @Component({
+    standalone: false,
     templateUrl: "./widgets.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./widgets.component.scss"],
 })
 export class AdminWidgetsComponent {

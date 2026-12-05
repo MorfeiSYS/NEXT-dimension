@@ -1,8 +1,10 @@
-import { Component, EventEmitter, forwardRef, Input, Output } from "@angular/core";
+import { Component, EventEmitter, forwardRef, Input, Output, ChangeDetectionStrategy } from "@angular/core";
 
 @Component({
+    standalone: false,
     selector: "my-field",
     templateUrl: "./field.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./field.component.scss"],
 })
 export class FieldComponent{

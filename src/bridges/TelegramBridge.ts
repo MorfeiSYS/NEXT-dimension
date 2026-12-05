@@ -1,6 +1,6 @@
 import TelegramBridgeRecord from "../db/models/TelegramBridgeRecord";
 import { LogService } from "matrix-bot-sdk";
-import * as request from "request";
+import { httpRequest } from "../utils/HttpClient";
 import {
     BridgeInfoResponse,
     PortalInformationResponse,
@@ -199,38 +199,18 @@ export class TelegramBridge {
         if (qs["user_id"] === false) delete qs["user_id"];
         else if (!qs["user_id"]) qs["user_id"] = this.requestingUserId;
 
-        return new Promise<T>((resolve, reject) => {
-            request({
-                method: method,
-                url: url,
-                qs: qs,
-                json: body,
-                headers: {
-                    "Authorization": `Bearer ${bridge.sharedSecret}`,
-                },
-            }, (err, res, _body) => {
-                try {
-                    if (err) {
-                        LogService.error("TelegramBridge", "Error calling" + url);
-                        LogService.error("TelegramBridge", err);
-                        reject(err);
-                    } else if (!res) {
-                        LogService.error("TelegramBridge", "There is no response for " + url);
-                        reject(new Error("No response provided - is the service online?"));
-                    } else if (res.statusCode !== 200 && res.statusCode !== 202) {
-                        LogService.error("TelegramBridge", "Got status code " + res.statusCode + " when calling " + url);
-                        LogService.error("TelegramBridge", res.body);
-                        if (typeof (res.body) === "string") res.body = JSON.parse(res.body);
-                        reject({errBody: res.body, error: new Error("Request failed")});
-                    } else {
-                        if (typeof (res.body) === "string") res.body = JSON.parse(res.body);
-                        resolve(res.body);
-                    }
-                } catch (e) {
-                    LogService.error("TelegramBridge", e);
-                    reject(e);
-                }
-            });
+        const res = await httpRequest<T>({
+            method,
+            url,
+            qs,
+            json: body,
+            headers: {"Authorization": `Bearer ${bridge.sharedSecret}`},
         });
+        if (res.statusCode !== 200 && res.statusCode !== 202) {
+            LogService.error("TelegramBridge", "Got status code " + res.statusCode + " when calling " + url);
+            LogService.error("TelegramBridge", res.body);
+            throw {errBody: res.body, error: new Error("Request failed")};
+        }
+        return res.body;
     }
 }

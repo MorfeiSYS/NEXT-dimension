@@ -1,11 +1,12 @@
 import { Directive, ElementRef, OnDestroy, OnInit } from "@angular/core";
-import { Subscription } from "rxjs/Subscription";
+import { Subscription } from "rxjs";
 import { ScalarWidgetApi } from "../services/scalar/scalar-widget.api";
 import { ScalarToWidgetRequest } from "../models/scalar-widget-actions";
 import * as domtoimage from "dom-to-image";
 import { TranslateService } from "@ngx-translate/core";
 
 @Directive({
+    standalone: false,
     selector: "[myScreenshotCapable]",
 })
 export class ScreenshotCapableDirective implements OnInit, OnDestroy {

@@ -1,5 +1,5 @@
 import { WidgetComponent } from "../widget.component";
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { EditableWidget, WIDGET_WHITEBOARD } from "../../../shared/models/widget";
 import * as url from "url";
 import { SessionStorage } from "../../../shared/SessionStorage";
@@ -8,7 +8,9 @@ import { FE_WhiteBoardWidget } from "../../../shared/models/integration";
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     templateUrl: "whiteboard.widget.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["whiteboard.widget.component.scss"],
 })
 export class WhiteboardWidgetComponent extends WidgetComponent {

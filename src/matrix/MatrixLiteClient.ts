@@ -1,8 +1,9 @@
 import { doClientApiCall } from "./helpers";
 import config from "../config";
-import * as request from "request";
 import { LogService } from "matrix-bot-sdk";
 import { OpenId } from "../models/OpenId";
+import { httpRequest } from "../utils/HttpClient";
+import { mediaPath } from "./MatrixApiPaths";
 
 export interface MatrixUrlPreview {
     // This is really the only parameter we care about
@@ -33,7 +34,7 @@ export class MatrixLiteClient {
         if (baseUrl.endsWith("/")) baseUrl = baseUrl.substring(0, baseUrl.length - 1);
 
         // DO NOT RETURN THE ACCESS TOKEN.
-        return baseUrl + `/_matrix/media/r0/thumbnail/${serverName}/${contentId}?width=${width}&height=${height}&method=${method}&animated=${isAnimated}`;
+        return baseUrl + `${mediaPath(`/thumbnail/${serverName}/${contentId}`)}?width=${width}&height=${height}&method=${method}&animated=${isAnimated}`;
     }
 
     public async whoAmI(): Promise<string> {
@@ -120,24 +121,16 @@ export class MatrixLiteClient {
         return this.upload(buffer, contentType);
     }
 
-    public async downloadFromUrl(url: string): Promise<any> {
-        return new Promise((resolve, reject) => {
-            request({
-                method: "GET",
-                url: url,
-                encoding: null,
-            }, (err, res, _body) => {
-                if (err) {
-                    LogService.error("MatrixLiteClient", "Error downloading file from " + url);
-                    LogService.error("MatrixLiteClient", err);
-                    reject(err);
-                } else if (res.statusCode !== 200) {
-                    LogService.error("MatrixLiteClient", "Got status code " + res.statusCode + " while calling url " + url);
-                    reject(new Error("Error in request: invalid status code"));
-                } else {
-                    resolve(res.body);
-                }
-            });
+    public async downloadFromUrl(url: string): Promise<Buffer> {
+        const res = await httpRequest<Buffer>({
+            method: "GET",
+            url,
+            responseType: "buffer",
         });
+        if (res.statusCode < 200 || res.statusCode >= 300) {
+            LogService.error("MatrixLiteClient", "Got status code " + res.statusCode + " while calling url " + url);
+            throw new Error("Error in request: invalid status code");
+        }
+        return res.body;
     }
 }

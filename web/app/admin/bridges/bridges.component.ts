@@ -1,11 +1,13 @@
-import { Component, OnInit } from "@angular/core";
-import { ToasterService } from "angular2-toaster";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { FE_Bridge } from "../../shared/models/integration";
 import { AdminIntegrationsApiService } from "../../shared/services/admin/admin-integrations-api.service";
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     templateUrl: "./bridges.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./bridges.component.scss"],
 })
 export class AdminBridgesComponent implements OnInit {

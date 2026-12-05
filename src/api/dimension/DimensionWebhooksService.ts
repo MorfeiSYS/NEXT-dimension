@@ -14,7 +14,7 @@ import { WebhooksBridge } from "../../bridges/WebhooksBridge";
 import Webhook from "../../db/models/Webhook";
 import { ApiError } from "../ApiError";
 import { LogService } from "matrix-bot-sdk";
-import * as request from "request";
+import { httpRequest } from "../../utils/HttpClient";
 import { ROLE_USER } from "../security/MatrixSecurity";
 
 /**
@@ -34,23 +34,30 @@ export class DimensionWebhooksService {
         if (!webhook) throw new ApiError(404, "Webhook not found");
         if (!webhook.targetUrl) throw new ApiError(400, "Webhook not configured");
 
-        return new Promise((resolve, _reject) => {
-            request({
+        const body = new URLSearchParams({payload}).toString();
+        try {
+            const res = await httpRequest({
                 method: "POST",
                 url: webhook.targetUrl,
-                form: {payload: payload},
                 headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
                     "Signature": signature,
                 },
-            }, (err, res, _body) => {
-                if (err) {
-                    LogService.error("DimensionWebhooksService", "Error invoking travis-ci webhook");
-                    LogService.error("DimensionWebhooksService", res.body);
-
-                    throw new ApiError(500, "Internal Server Error");
-                } else resolve();
+                body,
+                responseType: "text",
             });
-        });
+            if (res.statusCode < 200 || res.statusCode >= 300) {
+                LogService.error("DimensionWebhooksService", res.body);
+                throw new ApiError(500, "Internal Server Error");
+            }
+        } catch (err) {
+            if (err instanceof ApiError) {
+                throw err;
+            }
+            LogService.error("DimensionWebhooksService", "Error invoking travis-ci webhook");
+            LogService.error("DimensionWebhooksService", err);
+            throw new ApiError(500, "Internal Server Error");
+        }
     }
 
     @POST

@@ -11,6 +11,14 @@
     "include": [
       "web/**/*.spec.ts",
       "web/**/*.d.ts"
-    ]
+    ],
+    "angularCompilerOptions": {
+      "extendedDiagnostics": {
+        "checks": {
+          "nullishCoalescingNotNullable": "suppress",
+          "optionalChainNotNullable": "suppress"
+        }
+      }
+    }
   }
   

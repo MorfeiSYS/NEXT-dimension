@@ -1,6 +1,6 @@
-import * as express from "express";
+import express from "express";
 import * as path from "path";
-import * as bodyParser from "body-parser";
+import bodyParser from "body-parser";
 import * as URL from "url";
 import { LogService } from "matrix-bot-sdk";
 import { Server } from "typescript-rest";

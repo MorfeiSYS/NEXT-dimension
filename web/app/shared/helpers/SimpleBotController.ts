@@ -1,6 +1,6 @@
 import { FE_SimpleBot } from "../models/integration";
 import { ScalarClientApiService } from "../services/scalar/scalar-client-api.service";
-import { ToasterService } from "angular2-toaster";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { TranslateService } from "@ngx-translate/core";
 import { IntegrationsApiService } from "../services/integrations/integrations-api.service";
 
@@ -36,7 +36,7 @@ export class SimpleBotController {
                     this.toaster.pop("success", this.bot.displayName + res);
                 });
             }
-        } catch (err) {
+        } catch (err: any) {
             this.bot._inRoom = !this.bot._inRoom; // revert the status change
             this.bot._isUpdating = false;
             console.error(err);

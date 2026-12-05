@@ -1,9 +1,9 @@
 import { Inject, Injectable, OnDestroy, OnInit } from "@angular/core";
 import { FE_ComplexBot } from "../../shared/models/integration";
 import { ActivatedRoute } from "@angular/router";
-import { Subscription } from "rxjs/Subscription";
+import { Subscription } from "rxjs";
 import { IntegrationsApiService } from "../../shared/services/integrations/integrations-api.service";
-import { ToasterService } from "angular2-toaster";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { ServiceLocator } from "../../shared/registry/locator.service";
 import { ScalarClientApiService } from "../../shared/services/scalar/scalar-client-api.service";
 import { TranslateService } from "@ngx-translate/core";

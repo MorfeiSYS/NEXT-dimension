@@ -1,11 +1,17 @@
 <div class="integration-bag">
-    <div class="integration" *ngFor="let integration of integrations" (click)="onClick(integration)">
-        <img class="integration-avatar" [src]="getSafeUrl(integration.avatarUrl)"/>
-        <div class="integration-name">{{integration.displayName | translate}}</div>
-        <div class="integration-description">{{ integration.description | translate }}</div>
-        <div class="integration-offline error-text" *ngIf="!integration.isOnline"><i class="fa fa-exclamation-triangle"></i></div>
-        <div class="bot-toggle" *ngIf="integration.category === 'bot'">
-            <ui-switch [checked]="integration._inRoom" [disabled]="integration._isUpdating" size="small"></ui-switch>
+  @for (integration of integrations; track integration) {
+    <div class="integration" (click)="onClick(integration)">
+      <img class="integration-avatar" [src]="getSafeUrl(integration.avatarUrl)"/>
+      <div class="integration-name">{{integration.displayName | translate}}</div>
+      <div class="integration-description">{{ integration.description | translate }}</div>
+      @if (!integration.isOnline) {
+        <div class="integration-offline error-text"><i class="fa fa-exclamation-triangle"></i></div>
+      }
+      @if (integration.category === 'bot') {
+        <div class="bot-toggle">
+          <ui-switch [checked]="integration._inRoom" [disabled]="integration._isUpdating" size="small"></ui-switch>
         </div>
+      }
     </div>
+  }
 </div>

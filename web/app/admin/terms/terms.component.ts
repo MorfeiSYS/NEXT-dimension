@@ -1,12 +1,14 @@
-import { Component, OnInit } from "@angular/core";
-import { ToasterService } from "angular2-toaster";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { ToasterService } from "app/shared/toaster/toaster.service";
 import { FE_TermsEditable } from "../../shared/models/terms";
 import { AdminTermsApiService } from "../../shared/services/admin/admin-terms-api.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
+    standalone: false,
     templateUrl: "./terms.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./terms.component.scss"],
 })
 export class AdminTermsComponent implements OnInit {

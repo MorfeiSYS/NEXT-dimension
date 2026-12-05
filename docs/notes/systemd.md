@@ -2,7 +2,7 @@
 
 Run dimension as a systemd service and configure to start at boot.
 
-* Create service unit file. Save [systemd.matrix-dimension.service](https://github.com/turt2live/matrix-dimension/tree/master/config/systemd.matrix-dimension.service) to a systemd system path (e.g., `/etc/systemd/system/matrix-dimension.service`)
+* Create a service unit from [config/systemd.matrix-dimension.service](../../config/systemd.matrix-dimension.service) in `/etc/systemd/system/matrix-dimension.service` (adjust `WorkingDirectory` and user for your install).
 
 * Enable and start the newly created service
 
