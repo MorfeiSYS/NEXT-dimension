@@ -1,5 +1,5 @@
 // component styles are encapsulated and only applied to their components
-@import "../../../style/themes/themes";
+@use "../../../style/themes/themes" as *;
 
 @include themifyComponent() {
   .wrapper {
