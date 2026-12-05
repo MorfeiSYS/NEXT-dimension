@@ -1,3 +1,64 @@
+# Журнал изменений
+
+Все заметные изменения NEXT-dimension описаны в этом файле.
+
+Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/).
+
+## [1.0.3] - 2026-12-06
+
+### Изменено
+
+- **Node.js >= 24** (Docker: `node:24-alpine`); матрица CI **24.x**.
+- **Angular 22.3.x** (с 19), **TypeScript 6.x**, шаблоны control-flow (`@if` / `@for`).
+- **@ngx-translate/core 18** с `provideTranslateService` + `provideTranslateHttpLoader` (без `TranslateModule`).
+- **ngx-toastr 20**, **@ng-bootstrap/ng-bootstrap 21**, **@fortawesome/angular-fontawesome 5**, **@angular-eslint 22**.
+- Обновлены зависимости бэкенда и рантайма (`sharp`, `express`, `matrix-bot-sdk`, `sequelize`, `pg`, `telegraf` и др.).
+
+### Безопасность
+
+- Устаревшие `request` / `request-promise` (подтягивались `matrix-bot-sdk`) заменены локальной прослойкой на `fetch` (`vendor/request-fetch`).
+- Docker и CI ставят нативные модули только из prebuild (`sqlite3` linuxmusl, встроенный `sharp`). Компилятор и системный libvips не ставятся. Оставшееся предупреждение `tar` относится к распаковке этих prebuild при установке, а не к API в рантайме.
+- Удалены неиспользуемые devDependencies эпохи webpack (`angular2-template-loader`, `webpack-dev-server` 4, `postcss-cssnext`, лоадеры) и `@angularclass/hmr-loader`.
+
+### Удалено
+
+- **angular2-toaster** — заменён локальным `ToasterService` и `ngx-toastr`.
+
+## [1.0.2] - 2026-12-05
+
+### Изменено
+
+- Angular **19**, RxJS **7**, ng-bootstrap 18, ngx-translate 16.
+- Тосты: `ngx-toastr` со слоем совместимости для старых вызовов `ToasterService`.
+- CKEditor: `@ckeditor/ckeditor5-angular` 7.x (совместим с Ivy) для редактора условий.
+- Сборка фронтенда: общий `SharedModule`, `AppRoutingModule`, сборка SCSS/CSS, совместимая с Node 22.
+
+### Исправлено
+
+- Область NgModule (некорректный устаревший импорт `ToasterModule` / удалённый `BreadcrumbModule`).
+- Шаблон моста Telegram (имя пользователя с `@`) для разбора control-flow в Angular.
+- Дублирующий импорт глобальных стилей из `AppComponent` в production-сборке.
+
+## [1.0.1] - 2026-12-04
+
+### Добавлено
+
+- CI на GitHub Actions: сборка, линт и проверка безопасности.
+- Модуль `HttpClient` на Node `fetch` вместо устаревшего `request`.
+- Пути Matrix Client/Media API v3 с запасным вариантом r0 для Synapse 1.90+.
+- Двойной путь OpenID userinfo (сначала client-server, затем федерация).
+- `docker-compose.synapse-test.yml` и [test/synapse/SYNAPSE_CHECKLIST.md](./test/synapse/SYNAPSE_CHECKLIST.md).
+
+### Изменено
+
+- Требование Node.js: **>= 20** LTS; образ Docker на Node 22 Alpine.
+- Зависимости бэкенда: `matrix-bot-sdk` 0.7.x, стабильные `sequelize` и `umzug`, исправления безопасности.
+- Документация для MorfeiSYS/NEXT-dimension и Synapse **>= 1.90**.
+
+### Удалено
+
+- Зависимости `request` и `request-promise`.
+
 # Changelog
 
 All notable changes to NEXT-dimension are documented in this file.
