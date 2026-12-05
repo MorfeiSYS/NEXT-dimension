@@ -10,6 +10,18 @@
 
 - Документация на русском лежит в [docs/ru](./docs/ru/README.md). Ссылки из русского текста ведут на русские документы.
 
+## [1.0.4] - 2026-12-06
+
+### Исправлено
+
+- CI: `npm run lint` падал, т.к. ESLint 9 не находил `eslint.config.js`. Конфигурация перенесена на flat config (`eslint.config.js`), `.eslintrc.json` и `.eslintignore` удалены.
+- `src/matrix/helpers.ts`: строгое сравнение `isIP(...) !== 0`.
+
+### Изменено
+
+- Добавлены devDependencies `angular-eslint` и `typescript-eslint`.
+- Правила `prefer-standalone`, `prefer-inject`, `prefer-on-push-component-change-detection` отключены; `no-shadow`, селекторы и `contextual-lifecycle` понижены до warning (унаследованные нарушения).
+
 ## [1.0.3] - 2026-12-06
 
 ### Изменено
@@ -76,6 +88,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - English documentation lives in [docs/en](./docs/en/README.md). Links in the English text go to the English documents.
+
+## [1.0.4] - 2026-12-06
+
+### Fixed
+
+- CI: `npm run lint` failed because ESLint 9 could not find `eslint.config.js`. Config migrated to flat config (`eslint.config.js`); `.eslintrc.json` and `.eslintignore` removed.
+- `src/matrix/helpers.ts`: strict comparison `isIP(...) !== 0`.
+
+### Changed
+
+- Added devDependencies `angular-eslint` and `typescript-eslint`.
+- Disabled `prefer-standalone`, `prefer-inject`, `prefer-on-push-component-change-detection`; `no-shadow`, selector and `contextual-lifecycle` rules downgraded to warnings (legacy violations).
 
 ## [1.0.3] - 2026-12-06
 

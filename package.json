@@ -1,6 +1,6 @@
 {
   "name": "matrix-dimension",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "engines": {
     "node": ">=24"
   },
@@ -113,6 +113,7 @@
     "@types/validator": "^13.6.3",
     "@typescript-eslint/eslint-plugin": "^8.33.1",
     "@typescript-eslint/parser": "^8.33.1",
+    "angular-eslint": "^22.8.0",
     "bootstrap": "^5.3.9",
     "cssnano": "^5.0.8",
     "dom-to-image": "^2.6.0",
@@ -130,6 +131,7 @@
     "spinkit": "^2.0.1",
     "ts-node": "^10.2.1",
     "ts-node-dev": "^1.1.8",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
   }
 }
