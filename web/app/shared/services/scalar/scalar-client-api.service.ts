@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import * as randomString from "random-string";
+import randomString from "random-string";
 import {
     CanSendEventResponse,
     JoinRuleStateResponse,
