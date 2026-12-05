@@ -21,7 +21,7 @@
               {{'Policy text' | translate}}
               <span class="text-muted">{{'This is where you put your policy\'s content.' | translate}}</span>
             </label>
-            <ckeditor [editor]="Editor" [(ngModel)]="languages[code].text" [disabled]="isUpdating"></ckeditor>
+            <ckeditor [editor]="Editor" [config]="editorConfig" [(ngModel)]="languages[code].text" [disabled]="isUpdating"></ckeditor>
           </div>
         </my-ibox>
       }

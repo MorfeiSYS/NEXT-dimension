@@ -100,8 +100,8 @@ export class ScalarStore {
             // If we're here, we need to register a new token
 
             if (existingTokens && existingTokens.length) {
-                for (const token of existingTokens) {
-                    await token.destroy();
+                for (const oldToken of existingTokens) {
+                    await oldToken.destroy();
                 }
             }
 

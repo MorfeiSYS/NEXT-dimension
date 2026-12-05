@@ -28,7 +28,8 @@
             "styles": [
               "web/style/app.scss",
               "node_modules/ngx-ui-switch/ui-switch.component.css",
-              "node_modules/ngx-toastr/toastr.css"
+              "node_modules/ngx-toastr/toastr.css",
+              "node_modules/ckeditor5/dist/ckeditor5.css"
             ],
             "stylePreprocessorOptions": {
               "includePaths": [

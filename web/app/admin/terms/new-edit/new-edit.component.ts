@@ -2,7 +2,10 @@ import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { ToasterService } from "app/shared/toaster/toaster.service";
 import { AdminTermsApiService } from "../../../shared/services/admin/admin-terms-api.service";
 import { ActivatedRoute, Router } from "@angular/router";
-import * as ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import {
+    Autoformat, BlockQuote, Bold, ClassicEditor, EditorConfig, Essentials, Heading, Indent, Italic, Link, List,
+    MediaEmbed, Paragraph, PasteFromOffice, Table, TableToolbar, TextTransformation,
+} from "ckeditor5";
 import ISO6391 from "iso-639-1";
 import { AdminTermsNewEditPublishDialogComponent, } from "./publish/publish.component";
 import { TranslateService } from "@ngx-translate/core";
@@ -31,6 +34,18 @@ export class AdminNewEditTermsComponent implements OnInit {
     private shortcode: string;
 
     public Editor = ClassicEditor;
+    public editorConfig: EditorConfig = {
+        licenseKey: "GPL",
+        plugins: [
+            Autoformat, BlockQuote, Bold, Essentials, Heading, Indent, Italic, Link, List, MediaEmbed, Paragraph,
+            PasteFromOffice, Table, TableToolbar, TextTransformation,
+        ],
+        toolbar: [
+            "heading", "|", "bold", "italic", "link", "bulletedList", "numberedList", "|",
+            "outdent", "indent", "|", "blockQuote", "insertTable", "mediaEmbed", "|", "undo", "redo",
+        ],
+        table: {contentToolbar: ["tableColumn", "tableRow", "mergeTableCells"]},
+    };
 
     public isLoading = true;
     public isUpdating = false;

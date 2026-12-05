@@ -90,9 +90,9 @@ class _DimensionStore {
         const migrator = new Umzug({
             migrations: {
                 glob: path.join(__dirname, "migrations/*.{js,ts}"),
-                resolve: ({name, path, context}) => {
+                resolve: ({name, path: migrationPath, context}) => {
                     // Adjust the migration from the new signature to the v2 signature, making easier to upgrade to v3
-                    const migration = require(path)
+                    const migration = require(migrationPath)
                     return { name, up: async () => migration.default.up(context), down: async () => migration.default.down(context) }
                 }
             },
