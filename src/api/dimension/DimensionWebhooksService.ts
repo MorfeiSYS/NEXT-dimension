@@ -8,7 +8,7 @@ import {
     POST,
     Security,
     ServiceContext
-} from "typescript-rest";
+} from "../rest";
 import { SuccessResponse, WebhookConfiguration, WebhookOptions } from "../../bridges/models/webhooks";
 import { WebhooksBridge } from "../../bridges/WebhooksBridge";
 import Webhook from "../../db/models/Webhook";

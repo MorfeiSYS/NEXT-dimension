@@ -1,4 +1,4 @@
-import { ServiceAuthenticator } from "typescript-rest";
+import { ServiceAuthenticator } from "../rest";
 import { Request, RequestHandler, Response, Router } from "express";
 import { ApiError } from "../ApiError";
 import { LogService } from "matrix-bot-sdk";

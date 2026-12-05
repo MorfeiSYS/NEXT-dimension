@@ -1,4 +1,4 @@
-@import "../../../style/themes/themes";
+@use "../../../style/themes/themes" as *;
 
 // CSS largely copied from https://github.com/matrix-org/matrix-react-sdk/blob/9db0ebb7f5479f70e8f637b76f0a4470de591f34/res/css/views/elements/_Field.scss
 // to match Element styling.

@@ -12,6 +12,10 @@ declare global {
             userId: string;
             token: string;
         }
+
+        interface Request {
+            user?: User;
+        }
     }
 }
 

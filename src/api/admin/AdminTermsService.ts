@@ -1,4 +1,4 @@
-import { GET, Path, PathParam, POST, PUT, Security } from "typescript-rest";
+import { GET, Path, PathParam, POST, PUT, Security } from "../rest";
 import TermsController, { ITerms } from "../controllers/TermsController";
 import { ROLE_ADMIN, ROLE_USER } from "../security/MatrixSecurity";
 

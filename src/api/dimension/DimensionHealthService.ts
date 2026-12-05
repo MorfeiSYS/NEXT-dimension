@@ -1,4 +1,4 @@
-import { GET, Path } from "typescript-rest";
+import { GET, Path } from "../rest";
 import { LogService } from "matrix-bot-sdk";
 
 /**

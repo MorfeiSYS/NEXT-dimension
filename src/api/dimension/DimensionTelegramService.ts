@@ -1,4 +1,4 @@
-import { Context, DELETE, GET, Path, PathParam, POST, QueryParam, Security, ServiceContext } from "typescript-rest";
+import { Context, DELETE, GET, Path, PathParam, POST, QueryParam, Security, ServiceContext } from "../rest";
 import { TelegramBridge } from "../../bridges/TelegramBridge";
 import { ApiError } from "../ApiError";
 import { ROLE_USER } from "../security/MatrixSecurity";

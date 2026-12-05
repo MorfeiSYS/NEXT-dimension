@@ -1,4 +1,4 @@
-import { GET, Path, PathParam, PUT, QueryParam } from "typescript-rest";
+import { GET, Path, PathParam, PUT, QueryParam } from "../rest";
 import { ApiError } from "../ApiError";
 import { LogService } from "matrix-bot-sdk";
 import { SimplifiedMatrixEvent } from "../../models/MatrixEvent";

@@ -1,4 +1,4 @@
-import { Context, DELETE, GET, Path, PathParam, POST, Security, ServiceContext } from "typescript-rest";
+import { Context, DELETE, GET, Path, PathParam, POST, Security, ServiceContext } from "../rest";
 import { Widget } from "../../integrations/Widget";
 import { Cache, CACHE_INTEGRATIONS } from "../../MemoryCache";
 import { Integration } from "../../integrations/Integration";

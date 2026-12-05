@@ -1,4 +1,4 @@
-@import "../../style/themes/themes";
+@use "../../style/themes/themes" as *;
 
 @include themifyComponent() {
   .adminNav {

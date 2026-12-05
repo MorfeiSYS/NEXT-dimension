@@ -1,4 +1,4 @@
-import { Context, GET, Path, POST, Security, ServiceContext } from "typescript-rest";
+import { Context, GET, Path, POST, Security, ServiceContext } from "../rest";
 import { Cache, CACHE_SCALAR_ACCOUNTS, CACHE_UPSTREAM } from "../../MemoryCache";
 import Upstream from "../../db/models/Upstream";
 import { LogService } from "matrix-bot-sdk";

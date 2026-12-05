@@ -1,26 +1,26 @@
 // styles in src/style directory are applied to the whole page
-@import "../assets/fonts/inter.scss";
-@import "bootstrap/scss/bootstrap";
-@import "themes/themes";
-@import "components/icons";
-@import "components/ibox";
-@import "components/dialog";
-@import "components/bootstrap_override";
-@import "components/element";
-@import "riot";
+@use "../assets/fonts/inter.scss";
+@use "bootstrap/scss/bootstrap";
+@use "themes/themes" as t;
+@use "components/icons";
+@use "components/ibox";
+@use "components/dialog";
+@use "components/bootstrap_override";
+@use "components/element";
+@use "riot";
 
 body {
   margin: 0;
   padding: 0;
 }
 
-@include themifyRoot() {
-  color: themed(defaultFgColor);
+@include t.themifyRoot() {
+  color: t.themed(defaultFgColor);
 
   // HACK: We specify the spinner color here because we can't use the mixin
   // in the spinner's css due to angular scoping
   .sk-cube:before {
-    background-color: themed(spinnerColor) !important;
+    background-color: t.themed(spinnerColor) !important;
   }
 }
 

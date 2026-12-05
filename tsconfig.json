@@ -20,7 +20,8 @@
     "importHelpers": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
-    "target": "es2017",
+    "target": "ES2022",
+    "useDefineForClassFields": false,
     "module": "es2020"
   },
   "angularCompilerOptions": {

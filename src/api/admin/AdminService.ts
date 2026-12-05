@@ -1,4 +1,4 @@
-import { GET, Path, POST, QueryParam, Security } from "typescript-rest";
+import { GET, Path, POST, QueryParam, Security } from "../rest";
 import config from "../../config";
 import { MatrixLiteClient } from "../../matrix/MatrixLiteClient";
 import { CURRENT_VERSION } from "../../version";

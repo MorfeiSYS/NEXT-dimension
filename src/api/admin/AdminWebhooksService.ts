@@ -1,4 +1,4 @@
-import { Context, GET, Path, PathParam, POST, QueryParam, Security, ServiceContext } from "typescript-rest";
+import { Context, GET, Path, PathParam, POST, QueryParam, Security, ServiceContext } from "../rest";
 import { Cache, CACHE_INTEGRATIONS, CACHE_WEBHOOKS_BRIDGE } from "../../MemoryCache";
 import { LogService } from "matrix-bot-sdk";
 import { ApiError } from "../ApiError";

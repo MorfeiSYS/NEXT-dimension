@@ -3,8 +3,7 @@ import * as path from "path";
 import bodyParser from "body-parser";
 import * as URL from "url";
 import { LogService } from "matrix-bot-sdk";
-import { Server } from "typescript-rest";
-import * as _ from "lodash";
+import { RestServer } from "./rest";
 import config from "../config";
 import { ApiError } from "./ApiError";
 import MatrixSecurity from "./security/MatrixSecurity";
@@ -26,12 +25,11 @@ export default class Webserver {
     private loadRoutes() {
         // TODO: Rename services to controllers, and controllers to services. They're backwards.
 
-        const apis = ["scalar", "dimension", "admin", "matrix"].map(a => path.join(__dirname, a, "*"));
+        const apis = ["scalar", "dimension", "admin", "matrix"].map(a => path.join(__dirname, a));
         const router = express.Router();
-        Server.registerAuthenticator(new MatrixSecurity());
-        apis.forEach(a => Server.loadServices(router, [a]));
-        const routes = _.uniq(router.stack.map(r => r.route.path));
-        for (const route of routes) {
+        const rest = new RestServer(router, new MatrixSecurity());
+        rest.loadServices(apis);
+        for (const route of rest.getPaths()) {
             this.app.options(route, (_req, res) => res.sendStatus(200));
             LogService.info("Webserver", "Registered route: " + route);
         }
