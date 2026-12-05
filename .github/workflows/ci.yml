@@ -25,7 +25,6 @@ jobs:
       - name: npm ci
         run: npm ci
         env:
-          npm_config_build_from_source: "false"
           SHARP_IGNORE_GLOBAL_LIBVIPS: "1"
 
       - name: Lint

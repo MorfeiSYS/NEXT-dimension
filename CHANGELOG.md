@@ -14,6 +14,9 @@
 
 ### Исправлено
 
+- Устранены все `no-shadow` (рефакторинг `getFederationConnInfo` через `cacheFedInfo`; заодно исправлена метка лога финального fallback), правило снова `error`.
+- Селекторы: ESLint принимает префиксы `app` и `my` (используемый в проекте), правила снова `error`.
+- `npm audit fix` (без breaking changes): 77 -> 60 уязвимостей. `ci.yml`: убрана лишняя `npm_config_build_from_source`.
 - CI: `npm run lint` падал, т.к. ESLint 9 не находил `eslint.config.js`. Конфигурация перенесена на flat config (`eslint.config.js`), `.eslintrc.json` и `.eslintignore` удалены.
 - `src/matrix/helpers.ts`: строгое сравнение `isIP(...) !== 0`.
 
@@ -93,6 +96,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Fixed all `no-shadow` violations (`getFederationConnInfo` refactored via `cacheFedInfo`; also fixed the final fallback log label); rule is `error` again.
+- Selectors: ESLint accepts `app` and `my` (project convention) prefixes; rules are `error` again.
+- `npm audit fix` (non-breaking): 77 -> 60 vulnerabilities. `ci.yml`: removed redundant `npm_config_build_from_source`.
 - CI: `npm run lint` failed because ESLint 9 could not find `eslint.config.js`. Config migrated to flat config (`eslint.config.js`); `.eslintrc.json` and `.eslintignore` removed.
 - `src/matrix/helpers.ts`: strict comparison `isIP(...) !== 0`.
 

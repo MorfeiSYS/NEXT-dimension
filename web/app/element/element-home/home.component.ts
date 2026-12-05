@@ -398,13 +398,13 @@ export class ElementHomeComponent {
                     const response = payload.response;
                     if (response === true) return Promise.resolve();
                     if (response.error || response.error.message) {
-                        let message: string;
+                        let denyMsg: string;
                         this.translate
                             .get("You cannot modify widgets in this room")
                             .subscribe((res: string) => {
-                                message = res;
+                                denyMsg = res;
                             });
-                        return Promise.reject(message);
+                        return Promise.reject(denyMsg);
                     }
                     let message: string;
                     this.translate
@@ -453,15 +453,15 @@ export class ElementHomeComponent {
                 // TODO: Implement
                 // falls through
             default:
-                let message: string;
-                let message1: string;
+                let reqPrefix: string;
+                let reqSuffix: string;
                 this.translate
                     .get(["Requirement", "not found"])
                     .subscribe((res: string) => {
-                        message = res[0];
-                        message1 = res[1];
+                        reqPrefix = res[0];
+                        reqSuffix = res[1];
                     });
-                return Promise.reject(message + requirement.condition + message1);
+                return Promise.reject(reqPrefix + requirement.condition + reqSuffix);
         }
     }
 }

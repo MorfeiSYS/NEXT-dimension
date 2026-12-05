@@ -12,6 +12,13 @@ export interface IFederationConnectionInfo {
     url: string;
 }
 
+function cacheFedInfo(serverName: string, url: string, hostname: string, expirationMs: number, how: string): IFederationConnectionInfo {
+    const info = {url, hostname};
+    Cache.for(CACHE_FEDERATION).put(serverName, info, expirationMs);
+    LogService.info("matrix", `Federation URL for ${serverName} is ${url} (${how})`);
+    return info;
+}
+
 export async function getFederationConnInfo(serverName: string): Promise<IFederationConnectionInfo> {
     const expirationMs = 2 * 60 * 60 * 1000; // 2 hours
 
@@ -30,9 +37,9 @@ export async function getFederationConnInfo(serverName: string): Promise<IFedera
         }
 
         LogService.info("matrix", "Using configured federation URL for " + serverName);
-        const fedObj = {url, hostname: serverName};
-        Cache.for(CACHE_FEDERATION).put(serverName, fedObj, expirationMs);
-        return fedObj;
+        const confObj = {url, hostname: serverName};
+        Cache.for(CACHE_FEDERATION).put(serverName, confObj, expirationMs);
+        return confObj;
     }
 
     // Dev note: The remainder of this is largely transcribed from matrix-media-repo
@@ -47,20 +54,12 @@ export async function getFederationConnInfo(serverName: string): Promise<IFedera
 
     // Step 1 of the discovery process: if the hostname is an IP, use that with explicit or default port
     if (isIP(hp.host) !== 0) {
-        const fedUrl = `https://${hp.host}:${hp.port}`;
-        const fedObj = {url: fedUrl, hostname: serverName};
-        Cache.for(CACHE_FEDERATION).put(serverName, fedObj, expirationMs);
-        LogService.info("matrix", `Federation URL for ${serverName} is ${fedUrl} (IP address)`);
-        return fedObj;
+        return cacheFedInfo(serverName, `https://${hp.host}:${hp.port}`, serverName, expirationMs, "IP address");
     }
 
     // Step 2: if the hostname is not an IP address, and an explicit port is given, use that
     if (!defaultPort) {
-        const fedUrl = `https://${hp.host}:${hp.port}`;
-        const fedObj = {url: fedUrl, hostname: hp.host};
-        Cache.for(CACHE_FEDERATION).put(serverName, fedObj, expirationMs);
-        LogService.info("matrix", `Federation URL for ${serverName} is ${fedUrl} (explicit port)`);
-        return fedObj;
+        return cacheFedInfo(serverName, `https://${hp.host}:${hp.port}`, hp.host, expirationMs, "explicit port");
     }
 
     // Step 3: if the hostname is not an IP address and no explicit port is given, do .well-known
@@ -87,31 +86,19 @@ export async function getFederationConnInfo(serverName: string): Promise<IFedera
 
             // Step 3a: if the delegated host is an IP address, use that (regardless of port)
             if (isIP(wkHp.host) !== 0) {
-                const fedUrl = `https://${wkHp.host}:${wkHp.port}`;
-                const fedObj = {url: fedUrl, hostname: wkServerAddr};
-                Cache.for(CACHE_FEDERATION).put(serverName, fedObj, expirationMs);
-                LogService.info("matrix", `Federation URL for ${serverName} is ${fedUrl} (WK; IP address)`);
-                return fedObj;
+                return cacheFedInfo(serverName, `https://${wkHp.host}:${wkHp.port}`, wkServerAddr, expirationMs, "WK; IP address");
             }
 
             // Step 3b: if the delegated host is not an IP and an explicit port is given, use that
             if (!wkDefaultPort) {
-                const fedUrl = `https://${wkHp.host}:${wkHp.port}`;
-                const fedObj = {url: fedUrl, hostname: wkHp.host};
-                Cache.for(CACHE_FEDERATION).put(serverName, fedObj, expirationMs);
-                LogService.info("matrix", `Federation URL for ${serverName} is ${fedUrl} (WK; explicit port)`);
-                return fedObj;
+                return cacheFedInfo(serverName, `https://${wkHp.host}:${wkHp.port}`, wkHp.host, expirationMs, "WK; explicit port");
             }
 
             // Step 3c: if the delegated host is not an IP and doesn't have a port, start a SRV lookup and use that
             try {
                 const records = await dnsPromises.resolveSrv("_matrix._tcp." + hp.host);
                 if (records && records.length > 0) {
-                    const fedUrl = `https://${records[0].name}:${records[0].port}`;
-                    const fedObj = {url: fedUrl, hostname: wkHp.host};
-                    Cache.for(CACHE_FEDERATION).put(serverName, fedObj, expirationMs);
-                    LogService.info("matrix", `Federation URL for ${serverName} is ${fedUrl} (WK; SRV)`);
-                    return fedObj;
+                    return cacheFedInfo(serverName, `https://${records[0].name}:${records[0].port}`, wkHp.host, expirationMs, "WK; SRV");
                 }
             } catch (e) {
                 LogService.warn("matrix", "Non-fatal error looking up .well-known SRV for " + serverName);
@@ -119,11 +106,7 @@ export async function getFederationConnInfo(serverName: string): Promise<IFedera
             }
 
             // Step 3d: use the delegated host as-is
-            const fedUrl = `https://${wkHp.host}:${wkHp.port}`;
-            const fedObj = {url: fedUrl, hostname: wkHp.host};
-            Cache.for(CACHE_FEDERATION).put(serverName, fedObj, expirationMs);
-            LogService.info("matrix", `Federation URL for ${serverName} is ${fedUrl} (WK; fallback)`);
-            return fedObj;
+            return cacheFedInfo(serverName, `https://${wkHp.host}:${wkHp.port}`, wkHp.host, expirationMs, "WK; fallback");
         }
     } catch (e) {
         LogService.warn("matrix", "Non-fatal error looking up .well-known for " + serverName);
@@ -134,11 +117,7 @@ export async function getFederationConnInfo(serverName: string): Promise<IFedera
     try {
         const records = await dnsPromises.resolveSrv("_matrix._tcp." + hp.host);
         if (records && records.length > 0) {
-            const fedUrl = `https://${records[0].name}:${records[0].port}`;
-            const fedObj = {url: fedUrl, hostname: hp.host};
-            Cache.for(CACHE_FEDERATION).put(serverName, fedObj, expirationMs);
-            LogService.info("matrix", `Federation URL for ${serverName} is ${fedUrl} (SRV)`);
-            return fedObj;
+            return cacheFedInfo(serverName, `https://${records[0].name}:${records[0].port}`, hp.host, expirationMs, "SRV");
         }
     } catch (e) {
         LogService.warn("matrix", "Non-fatal error looking up SRV for " + serverName);
@@ -146,11 +125,7 @@ export async function getFederationConnInfo(serverName: string): Promise<IFedera
     }
 
     // Step 5: use the target host as-is
-    const fedUrl = `https://${hp.host}:${hp.port}`;
-    const fedObj = {url: fedUrl, hostname: hp.host};
-    Cache.for(CACHE_FEDERATION).put(serverName, fedObj, expirationMs);
-    LogService.info("matrix", `Federation URL for ${serverName} is ${fedUrl} (SRV)`);
-    return fedObj;
+    return cacheFedInfo(serverName, `https://${hp.host}:${hp.port}`, hp.host, expirationMs, "fallback");
 }
 
 export async function doFederatedApiCall(method: string, serverName: string, endpoint: string, query?: object, body?: object): Promise<any> {
