@@ -148,11 +148,17 @@ default - click around and start enabling things.
 
 ### Step 6: Updating and restarting Dimension
 
-**Docker**:
+**Docker** (rebuild the image from this fork — do **not** use `turt2live/matrix-dimension`; that registry image is the archived upstream and is not maintained for NEXT-dimension):
+
 ```bash
-docker pull turt2live/matrix-dimension
-docker restart dimension
+git pull
+docker build -t next-dimension .
+docker stop dimension
+docker rm dimension
+docker run -d --name dimension -p 127.0.0.1:8184:8184 -v /etc/dimension:/data next-dimension
 ```
+
+Use the same `docker run` options (ports, volumes, env) as in Step 3. If you publish your own tag to a registry, `docker pull your-registry/next-dimension:tag` and recreate the container from that image instead of rebuilding on the host.
 
 **Building**:
 ```bash

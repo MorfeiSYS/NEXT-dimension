@@ -128,11 +128,17 @@ server {
 
 ### Шаг 6. Обновление и перезапуск Dimension
 
-**Docker**:
+**Docker** (пересоберите образ из этого форка — **не** используйте `turt2live/matrix-dimension`: образ в этом реестре относится к архивному upstream и для NEXT-dimension не поддерживается):
+
 ```bash
-docker pull turt2live/matrix-dimension
-docker restart dimension
+git pull
+docker build -t next-dimension .
+docker stop dimension
+docker rm dimension
+docker run -d --name dimension -p 127.0.0.1:8184:8184 -v /etc/dimension:/data next-dimension
 ```
+
+В `docker run` укажите те же порты, тома и переменные окружения, что в шаге 3. Если вы публикуете свой тег в реестре, сделайте `docker pull ваш-реестр/next-dimension:тег` и пересоздайте контейнер из этого образа вместо сборки на хосте.
 
 **Своя сборка**:
 ```bash
