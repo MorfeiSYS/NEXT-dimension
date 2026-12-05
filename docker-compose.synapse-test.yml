@@ -2,7 +2,8 @@
 # Usage:
 #   npm run build
 #   docker compose -f docker-compose.synapse-test.yml up -d
-# See docs/installing.md for the smoke-test checklist.
+# Чеклист: docs/ru/synapse_checklist.md
+# Checklist: docs/en/synapse_checklist.md
 
 services:
   synapse:

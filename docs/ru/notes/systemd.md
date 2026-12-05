@@ -1,29 +1,29 @@
-# Systemd Integration
+# Интеграция с systemd
 
-Run dimension as a systemd service and configure to start at boot.
+Запуск Dimension как службы systemd и автозапуск при загрузке системы.
 
-* Create a service unit from [config/systemd.matrix-dimension.service](../../config/systemd.matrix-dimension.service) in `/etc/systemd/system/matrix-dimension.service` (adjust `WorkingDirectory` and user for your install).
+* Возьмите unit из [config/systemd.matrix-dimension.service](../../../config/systemd.matrix-dimension.service) и положите его в `/etc/systemd/system/matrix-dimension.service` (поправьте `WorkingDirectory` и пользователя под свою установку).
 
-* Enable and start the newly created service
+* Включите и запустите службу
 
 ```
 $ systemctl enable matrix-dimension.service
 Created symlink /etc/systemd/system/default.target.wants/matrix-dimension.service → /etc/systemd/system/matrix-dimension.service.
 ```
 
-* Try starting it up and checking the status for errors
+* Запустите её и проверьте статус на ошибки
 ```
 $ systemctl start matrix-dimension.service
 $ systemctl status matrix-dimension.service
 ```
 
-* Reload systemd if any changes to the service file are necessary
+* Если файл службы менялся, перечитайте systemd
 ```
 $ systemctl daemon-reload
 $ systemctl restart matrix-dimension.service
 ```
 
-* View logs
+* Логи
 ```
 $ tail -f /var/log/syslog | grep matrix-dimension
 Jun 28 21:07:04 server1 matrix-dimension[913]: Jun-28-2018 21:07:04.582 +00:00 error [BridgeStore] connect ECONNREFUSED <uri snip>
@@ -33,7 +33,7 @@ Jun 28 21:07:04 server1 matrix-dimension[913]:     at _exceptionWithHostPort (ut
 Jun 28 21:07:04 server1 matrix-dimension[913]:     at TCPConnectWrap.afterConnect [as oncomplete] (net.js:1198:14)
 ```
 
-## References
+## Ссылки
 * [freedesktop.org](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#Options)
 * [axllent.org](https://www.axllent.org/docs/view/nodejs-service-with-systemd/)
 * [digitalocean.com](https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units)
