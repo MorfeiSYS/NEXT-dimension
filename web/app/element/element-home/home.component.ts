@@ -451,6 +451,7 @@ export class ElementHomeComponent {
                     });
             case "userInRoom":
                 // TODO: Implement
+                // falls through
             default:
                 let message: string;
                 let message1: string;
